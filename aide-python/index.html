@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Unité 5 · Aide-mémoire Python</title>
+<link rel="stylesheet" href="../algo/lecon.css">
+<style>
+/* Two-column reference table of the Python functions used in unit 5 */
+.memo{width:100%;border-collapse:collapse;margin:8px 0 4px}
+.memo th,.memo td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.memo thead th{background:#1d4a3b;color:var(--gold);font-size:15px}
+.memo td:first-child{width:34%}
+.memo .grp td{background:#173d32;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.memo code,.memo .ex{font:14px/1.5 ui-monospace,Consolas,Menlo,monospace}
+.memo td:first-child code{color:#9fe5b7;font-size:15px;font-weight:700}
+.memo .ex{display:block;margin-top:6px;background:#06130f;border:1px solid #24473b;border-radius:8px;padding:6px 10px;white-space:pre-wrap;color:#eef7f2}
+.memo .res{color:var(--gold)}
+.memo .plus{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.astuce{background:#214738;border-left:4px solid var(--gold);padding:10px 13px;border-radius:7px;margin:14px 0}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}.tej-nav,.no-print{display:none}
+  .card{background:#fff;border:0;padding:0;margin:0}h1,h2{color:#000}
+  .memo th,.memo td{border:1px solid #888;padding:6px 8px}.memo thead th,.memo .grp td{background:#e7e6e6;color:#000}
+  .memo td:first-child code{color:#000}.memo .ex{background:#f2f2f2;border-color:#bbb;color:#000}.memo .res{color:#000;font-weight:700}
+  .astuce{background:#f2f2f2;color:#000}.memo tr{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html#u5-python">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav>
+<main class="shell">
+<div class="intro"><div><h1>Aide-mémoire : les fonctions Python</h1><p class="small">Les fonctions utiles pour coder, avec un exemple pour chacune. Garde cette page ouverte pendant que tu programmes.</p></div>
+<button type="button" class="no-print" onclick="window.print()">🖨 Imprimer</button></div>
+
+<section class="card">
+<table class="memo">
+<thead><tr><th>Fonction</th><th>À quoi elle sert</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Afficher et lire</td></tr>
+<tr><td><code>print(...)</code></td><td>Affiche à l’écran ce qui est entre les parenthèses. Plusieurs valeurs séparées par des virgules s’affichent avec un espace entre elles.
+<span class="ex">print("Total :", 12)
+<span class="res"># affiche : Total : 12</span></span></td></tr>
+<tr><td><code>input("question")</code></td><td>Affiche la question, puis attend que l’utilisateur tape sa réponse et appuie sur Entrée. La réponse est toujours du <b>texte</b>.
+<span class="ex">nom = input("Ton prénom ? ")</span></td></tr>
+
+<tr class="grp"><td colspan="2">Changer le type d’une valeur</td></tr>
+<tr><td><code>int(...)</code></td><td>Transforme une valeur en <b>nombre entier</b>. On l’utilise avec <code>input</code> pour pouvoir calculer avec la réponse.
+<span class="ex">age = int(input("Ton âge ? "))
+print(age + 1)</span></td></tr>
+<tr><td><code>float(...)</code></td><td>Transforme une valeur en <b>nombre décimal</b>. En Python, on écrit le point : <code>2.5</code>, pas <code>2,5</code>.
+<span class="ex">prix = float(input("Prix ? "))</span></td></tr>
+<tr><td><code>str(...)</code><br><span class="plus">pour aller plus loin</span></td><td>Transforme un nombre en <b>texte</b>.
+<span class="ex">str(12)   <span class="res"># donne "12"</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Calculer</td></tr>
+<tr><td><code>round(nombre)</code><br><code>round(nombre, chiffres)</code></td><td>Arrondit un nombre : à l’entier, ou avec le nombre de chiffres après le point demandé.
+<span class="ex">round(7.6)         <span class="res"># donne 8</span>
+round(3.14159, 2)  <span class="res"># donne 3.14</span></span></td></tr>
+<tr><td><code>len(texte)</code></td><td>Donne le nombre de caractères d’un texte (sa longueur).
+<span class="ex">len("chat")   <span class="res"># donne 4</span></span></td></tr>
+<tr><td><code>abs(nombre)</code><br><span class="plus">pour aller plus loin</span></td><td>Donne la valeur absolue : le nombre sans son signe moins.
+<span class="ex">abs(-7)   <span class="res"># donne 7</span></span></td></tr>
+<tr><td><code>max(a, b, ...)</code><br><code>min(a, b, ...)</code><br><span class="plus">pour aller plus loin</span></td><td>Donne la plus grande valeur (<code>max</code>) ou la plus petite (<code>min</code>).
+<span class="ex">max(4, 9, 2)   <span class="res"># donne 9</span>
+min(4, 9, 2)   <span class="res"># donne 2</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Répéter</td></tr>
+<tr><td><code>range(fin)</code><br><code>range(début, fin)</code><br><code>range(début, fin, pas)</code></td><td>Donne une suite de nombres pour la boucle <code>for</code>. Elle commence à <b>début</b> (0 si on ne le donne pas) et s’arrête <b>avant</b> la fin. Le <b>pas</b> est l’écart entre deux nombres.
+<span class="ex">range(4)          <span class="res"># 0, 1, 2, 3</span>
+range(1, 5)       <span class="res"># 1, 2, 3, 4</span>
+range(0, 20, 5)   <span class="res"># 0, 5, 10, 15</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Créer mes propres fonctions</td></tr>
+<tr><td><code>def nom(paramètres):</code></td><td>Crée une fonction : un bloc d’instructions avec un nom, qu’on peut réutiliser. Les lignes du bloc sont décalées de 4 espaces. Elle s’exécute seulement quand on l’<b>appelle</b> par son nom.
+<span class="ex">def saluer(prenom):
+    print("Bonjour", prenom)
+
+saluer("Maya")   <span class="res"># affiche : Bonjour Maya</span></span></td></tr>
+<tr><td><code>return valeur</code></td><td>Renvoie un résultat à l’endroit où la fonction a été appelée. On peut ensuite le garder dans une variable ou l’afficher.
+<span class="ex">def double(n):
+    return n * 2
+
+print(double(5))   <span class="res"># affiche : 10</span></span></td></tr>
+</tbody>
+</table>
+<p class="astuce"><b>Astuce :</b> une fonction s’écrit toujours avec des parenthèses, même vides. Les valeurs qu’on met entre les parenthèses s’appellent les <b>arguments</b>.</p>
+</section>
+</main>
+</body>
+</html>
