@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Unité 5 · Défis Python</title>
+<link rel="stylesheet" href="../algo/lecon.css">
+<style>
+html{visibility:hidden}
+/* Extra Python challenges for students who are done: not graded, nothing is sent */
+.bilan-defis{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 18px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.bilan-defis b{color:var(--gold)}
+.pastilles-defis{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.pastilles-defis a{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1d4a3b;color:var(--text);border:1px solid #4c7f6d;font-weight:800;text-decoration:none}
+.pastilles-defis a.reussi{background:#9fe5b7;color:#10261f;border-color:#9fe5b7}
+.defi{margin:0 0 22px}
+.defi h2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 6px}
+.defi .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#10261f;font-weight:900}
+.defi.reussi .num{background:#9fe5b7}
+.defi .etoiles{font-size:15px;color:var(--gold);letter-spacing:2px}
+.defi .etat{margin-left:auto;font-size:14px;font-weight:800;color:#9fe5b7}
+.defi .notions{font-size:13px;color:var(--muted);margin:0 0 10px}
+.exemple{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:10px 0}
+.exemple > div{background:#0b1f1a;border:1px solid #24473b;border-radius:10px;padding:10px 12px}
+.exemple .t{font:700 12px ui-monospace,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase;color:#7f9c90;margin-bottom:4px}
+.exemple pre{margin:0;font:14px/1.5 ui-monospace,Consolas,Menlo,monospace;white-space:pre-wrap;color:#d9f5e4}
+.exemple .tape{color:var(--gold);font-weight:700}
+.outils-defi{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.outils-defi button{background:transparent;color:var(--gold);border:1px dashed var(--gold);padding:7px 12px;font-size:14px;border-radius:9px;cursor:pointer}
+.outils-defi button:disabled{opacity:.45;cursor:not-allowed}
+.indice{background:#214738;border-left:4px solid var(--gold);padding:10px 13px;border-radius:7px;margin:8px 0}
+.solution pre{background:#06130f;border:1px solid #24473b;border-radius:10px;padding:10px 12px;font:14px/1.55 ui-monospace,Consolas,Menlo,monospace;white-space:pre;overflow:auto;color:#eef7f2;counter-reset:l}
+.solution pre span{display:block;counter-increment:l}
+.solution pre span::before{content:counter(l);display:inline-block;width:2.2em;margin-right:10px;text-align:right;color:#6f8c80}
+@media(max-width:700px){.exemple{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-activity="defis5">
+<nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html#u5-python">← Accueil TEJ2O</a><span>Unité 5 · Défis Python</span></nav>
+<main class="shell">
+<header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Pour aller plus loin</div></div><span class="pill">Extra</span></header>
+<div class="intro"><div><h1>🚀 Défis Python</h1>
+<div class="small">Tu as fini ton travail ? Relève ces défis, du plus facile au plus difficile. Écris ton programme, clique sur <b>▶ Exécuter</b> pour l’essayer, puis sur <b>✓ Vérifier</b> : le site le teste avec plusieurs réponses. Ce n’est pas noté et rien n’est envoyé. Ton code reste gardé sur cet ordinateur.</div></div></div>
+<div class="bilan-defis"><span>Défis réussis : <b id="compte">0 / 8</b></span><div class="pastilles-defis" id="pastilles"></div></div>
+<div id="defis"></div>
+<div class="footer">TEJ2O · Unité 5 · Défis Python</div>
+</main>
+<script src="../algo/python.js"></script>
+<script>window.tej2oAccessReady=import('../access.js');</script>
+<script>
+(function () {
+  // Each challenge: example run, tests (inputs -> expected output), required instructions, hint and one possible solution.
+  const DEFIS = [
+    {
+      titre: 'La carte d’agent', niveau: 1, notions: 'print · input · int · variables',
+      enonce: 'Le programme demande le nom de code de l’agent, puis son âge. Il affiche un message avec le nom de code et l’âge qu’il aura dans 5 ans.',
+      exemple: { entrees: ['Faucon', '15'], sortie: 'Agent Faucon, dans 5 ans tu auras 20 ans.' },
+      tests: [{ in: ['Faucon', '15'], out: 'Agent Faucon, dans 5 ans tu auras 20 ans.' }, { in: ['Lynx', '16'], out: 'Agent Lynx, dans 5 ans tu auras 21 ans.' }],
+      indice: 'L’âge tapé est du texte : transforme-le en nombre avec <code>int(...)</code> avant d’ajouter 5. Dans <code>print</code>, sépare les morceaux par des virgules.',
+      solution: 'nom = input("Nom de code : ")\nage = int(input("Âge : "))\nprint("Agent", nom + ",", "dans 5 ans tu auras", age + 5, "ans.")'
+    },
+    {
+      titre: 'Le temps d’écran', niveau: 1, notions: 'int · // · %',
+      enonce: 'Le programme demande un nombre de minutes passées devant un écran. Il affiche ce temps en heures et en minutes.',
+      exemple: { entrees: ['135'], sortie: '135 minutes = 2 h 15 min' },
+      tests: [{ in: ['135'], out: '135 minutes = 2 h 15 min' }, { in: ['60'], out: '60 minutes = 1 h 0 min' }, { in: ['45'], out: '45 minutes = 0 h 45 min' }],
+      require: [{ re: '//', msg: 'Utilise <code>//</code> pour trouver le nombre d’heures.' }, { re: '%', msg: 'Utilise <code>%</code> pour trouver les minutes qui restent.' }],
+      indice: '<code>minutes // 60</code> donne le nombre d’heures complètes et <code>minutes % 60</code> donne les minutes qui restent.',
+      solution: 'minutes = int(input("Nombre de minutes : "))\nheures = minutes // 60\nreste = minutes % 60\nprint(minutes, "minutes =", heures, "h", reste, "min")'
+    },
+    {
+      titre: 'La force du mot de passe', niveau: 2, notions: 'len · if / elif / else',
+      enonce: 'Le programme demande un mot de passe et affiche sa force selon sa longueur : moins de 8 caractères → « Faible », de 8 à 11 caractères → « Moyen », 12 caractères ou plus → « Solide ».',
+      exemple: { entrees: ['chat2024'], sortie: 'Moyen' },
+      tests: [{ in: ['abc123'], out: 'Faible' }, { in: ['chat2024'], out: 'Moyen' }, { in: ['motdepasse1'], out: 'Moyen' }, { in: ['JaimeLePython!'], out: 'Solide' }, { in: ['douze_lettre'], out: 'Solide' }],
+      require: [{ re: '\\belif\\b', msg: 'Utilise <code>if</code>, <code>elif</code> et <code>else</code>.' }],
+      indice: '<code>len(mot)</code> donne le nombre de caractères. Teste d’abord <code>&lt; 8</code>, puis <code>&lt; 12</code>, sinon c’est solide.',
+      solution: 'mot = input("Mot de passe : ")\nif len(mot) < 8:\n    print("Faible")\nelif len(mot) < 12:\n    print("Moyen")\nelse:\n    print("Solide")'
+    },
+    {
+      titre: 'Le contrôle d’accès', niveau: 2, notions: 'if / else · and',
+      enonce: 'Le programme demande le nom d’utilisateur, puis le code. L’accès est autorisé seulement si le nom est « admin » ET le code est 2468. Sinon, l’accès est refusé.',
+      exemple: { entrees: ['admin', '2468'], sortie: 'Accès autorisé' },
+      tests: [{ in: ['admin', '2468'], out: 'Accès autorisé' }, { in: ['admin', '1234'], out: 'Accès refusé' }, { in: ['pirate', '2468'], out: 'Accès refusé' }, { in: ['pirate', '0000'], out: 'Accès refusé' }],
+      require: [{ re: '\\band\\b', msg: 'Utilise <code>and</code> pour vérifier les deux conditions dans le même <code>if</code>.' }],
+      indice: 'Les deux conditions doivent être vraies en même temps : <code>if nom == "admin" and code == 2468:</code> (n’oublie pas <code>int(...)</code> pour le code).',
+      solution: 'nom = input("Utilisateur : ")\ncode = int(input("Code : "))\nif nom == "admin" and code == 2468:\n    print("Accès autorisé")\nelse:\n    print("Accès refusé")'
+    },
+    {
+      titre: 'Le compte à rebours', niveau: 2, notions: 'for · range avec un pas négatif',
+      enonce: 'Le programme demande un nombre. Il affiche un compte à rebours à partir de ce nombre jusqu’à 1, un nombre par ligne, puis « Décollage ! ».',
+      exemple: { entrees: ['5'], sortie: '5\n4\n3\n2\n1\nDécollage !' },
+      tests: [{ in: ['5'], out: '5\n4\n3\n2\n1\nDécollage !' }, { in: ['3'], out: '3\n2\n1\nDécollage !' }, { in: ['1'], out: '1\nDécollage !' }],
+      require: [{ re: '\\bfor\\b', msg: 'Utilise une boucle <code>for</code>.' }, { re: 'range\\s*\\(', msg: 'Utilise <code>range(...)</code> dans ta boucle.' }],
+      indice: '<code>range(n, 0, -1)</code> compte de <code>n</code> jusqu’à 1 (le 0 n’est pas compris). « Décollage ! » s’affiche après la boucle : cette ligne n’est pas décalée.',
+      solution: 'n = int(input("Départ : "))\nfor i in range(n, 0, -1):\n    print(i)\nprint("Décollage !")'
+    },
+    {
+      titre: 'Cyber-Bip', niveau: 3, notions: 'for · % · if / elif / else · and',
+      enonce: 'Le programme demande un nombre n et affiche les nombres de 1 à n, un par ligne. Mais : un multiple de 3 ET de 5 est remplacé par « CyberBip », un multiple de 3 par « Cyber », et un multiple de 5 par « Bip ».',
+      exemple: { entrees: ['15'], sortie: '1\n2\nCyber\n4\nBip\nCyber\n7\n8\nCyber\nBip\n11\nCyber\n13\n14\nCyberBip' },
+      tests: [{ in: ['15'], out: '1\n2\nCyber\n4\nBip\nCyber\n7\n8\nCyber\nBip\n11\nCyber\n13\n14\nCyberBip' }, { in: ['6'], out: '1\n2\nCyber\n4\nBip\nCyber' }, { in: ['2'], out: '1\n2' }],
+      require: [{ re: '\\bfor\\b', msg: 'Utilise une boucle <code>for</code>.' }, { re: '%', msg: 'Utilise <code>%</code> pour savoir si un nombre est un multiple.' }],
+      indice: 'Un nombre est un multiple de 3 si <code>i % 3 == 0</code>. Attention à l’ordre : teste d’abord « multiple de 3 ET de 5 », sinon 15 afficherait « Cyber ».',
+      solution: 'n = int(input("Jusqu’à : "))\nfor i in range(1, n + 1):\n    if i % 3 == 0 and i % 5 == 0:\n        print("CyberBip")\n    elif i % 3 == 0:\n        print("Cyber")\n    elif i % 5 == 0:\n        print("Bip")\n    else:\n        print(i)'
+    },
+    {
+      titre: 'La moyenne des résultats', niveau: 3, notions: 'for · accumulateur · += · round',
+      enonce: 'Le programme demande combien de résultats il y a, puis demande chaque résultat (un nombre entier). Il affiche le total, puis la moyenne arrondie à 1 décimale.',
+      exemple: { entrees: ['3', '70', '85', '90'], sortie: 'Total : 245\nMoyenne : 81.7' },
+      tests: [{ in: ['3', '70', '85', '90'], out: 'Total : 245\nMoyenne : 81.7' }, { in: ['2', '50', '100'], out: 'Total : 150\nMoyenne : 75.0' }, { in: ['4', '60', '61', '62', '64'], out: 'Total : 247\nMoyenne : 61.8' }],
+      require: [{ re: '\\bfor\\b', msg: 'Utilise une boucle <code>for</code> pour demander chaque résultat.' }],
+      indice: 'Avant la boucle, crée <code>total = 0</code>. Dans la boucle, lis un résultat et fais <code>total += resultat</code>. Après la boucle : <code>round(total / n, 1)</code>.',
+      solution: 'n = int(input("Combien de résultats ? "))\ntotal = 0\nfor i in range(n):\n    resultat = int(input("Résultat : "))\n    total += resultat\nprint("Total :", total)\nprint("Moyenne :", round(total / n, 1))'
+    },
+    {
+      titre: 'Ma propre fonction', niveau: 3, notions: 'def · paramètre · return · for',
+      enonce: 'Écris une fonction <code>en_fahrenheit(celsius)</code> qui retourne la température en degrés Fahrenheit (F = C × 9 / 5 + 32), arrondie à 1 décimale. Le programme demande une température de départ et affiche ensuite 3 températures, de 10 en 10 degrés, en utilisant ta fonction.',
+      exemple: { entrees: ['0'], sortie: '0 °C = 32.0 °F\n10 °C = 50.0 °F\n20 °C = 68.0 °F' },
+      tests: [{ in: ['0'], out: '0 °C = 32.0 °F\n10 °C = 50.0 °F\n20 °C = 68.0 °F' }, { in: ['-5'], out: '-5 °C = 23.0 °F\n5 °C = 41.0 °F\n15 °C = 59.0 °F' }, { in: ['37'], out: '37 °C = 98.6 °F\n47 °C = 116.6 °F\n57 °C = 134.6 °F' }],
+      require: [{ re: '^\\s*def\\s+en_fahrenheit\\s*\\(', msg: 'Crée la fonction avec <code>def en_fahrenheit(celsius):</code>.' }, { re: '\\breturn\\b', msg: 'Ta fonction doit retourner le résultat avec <code>return</code>.' }, { re: '\\bfor\\b', msg: 'Utilise une boucle <code>for</code> pour les 3 températures.' }],
+      indice: 'La fonction : <code>return round(celsius * 9 / 5 + 32, 1)</code>. Dans la boucle, <code>range(depart, depart + 30, 10)</code> donne les 3 températures.',
+      solution: 'def en_fahrenheit(celsius):\n    return round(celsius * 9 / 5 + 32, 1)\n\ndepart = int(input("Température de départ : "))\nfor c in range(depart, depart + 30, 10):\n    print(c, "°C =", en_fahrenheit(c), "°F")'
+    }
+  ];
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Output comparison: case, extra spaces and end-of-line punctuation do not count.
+  const norm = s => String(s).replace(/\r/g, '').split('\n').map(l => l.trim().replace(/\s+/g, ' ').replace(/\s*[.!]+$/, '').toLowerCase()).filter(l => l !== '').join('\n');
+  const cle = (k, i) => 'tej2o-defis-' + k + '-' + i;
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const garder = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+  const codes = DEFIS.map((_, i) => lire(cle('code', i)) || '');
+  const reussis = DEFIS.map((_, i) => lire(cle('ok', i)) === '1');
+  const essais = DEFIS.map((_, i) => lire(cle('essai', i)) === '1');
+
+  const exempleHtml = d => {
+    // Example run as it appears in the console: what the user types is highlighted.
+    const tape = d.exemple.entrees.map(x => '<span class="tape">' + esc(x) + '</span>').join('\n');
+    return `<div class="exemple"><div><div class="t">L’utilisateur tape</div><pre>${tape || '(rien)'}</pre></div><div><div class="t">Le programme affiche</div><pre>${esc(d.exemple.sortie)}</pre></div></div>`;
+  };
+  const listing = code => '<pre>' + code.split('\n').map(l => '<span>' + (esc(l) || ' ') + '</span>').join('') + '</pre>';
+
+  document.getElementById('defis').innerHTML = DEFIS.map((d, i) => `
+  <section class="card defi${reussis[i] ? ' reussi' : ''}" id="defi-${i + 1}">
+    <h2><span class="num">${i + 1}</span>${esc(d.titre)} <span class="etoiles" aria-label="Difficulté ${d.niveau} sur 3">${'★'.repeat(d.niveau)}${'☆'.repeat(3 - d.niveau)}</span><span class="etat" id="etat-${i}">${reussis[i] ? '✓ Réussi' : ''}</span></h2>
+    <p class="notions">${esc(d.notions)}</p>
+    <p>${d.enonce}</p>
+    <p class="hint">Exemple (affiche exactement les mêmes messages) :</p>
+    ${exempleHtml(d)}
+    <div class="ide"><div class="ide-bar"><span class="fichier">defi${i + 1}.py</span><button type="button" data-run="${i}">▶ Exécuter</button><button type="button" class="sec" data-check="${i}">✓ Vérifier</button></div>
+      <div class="ide-corps"><div class="ed"><div class="gutter" id="gut-${i}" aria-hidden="true"></div><textarea class="code" id="code-${i}" data-i="${i}" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ton programme pour le défi ${i + 1}">${esc(codes[i])}</textarea></div>
+      <div class="sortie-col"><div class="sortie-titre">Console</div><pre class="console" id="con-${i}" aria-live="polite"><span class="vide">Clique sur ▶ Exécuter : ton programme s’exécute ici.</span></pre></div></div>
+      <div class="ide-erreurs" id="err-${i}" hidden></div></div>
+    <div id="ver-${i}"></div>
+    <div class="outils-defi"><button type="button" data-indice="${i}">💡 Indice</button><button type="button" data-solution="${i}" ${essais[i] || reussis[i] ? '' : 'disabled title="Clique d’abord au moins une fois sur ✓ Vérifier"'}>👁 Voir une solution</button></div>
+    <div class="indice" id="ind-${i}" hidden>${d.indice}</div>
+    <div class="solution" id="sol-${i}" hidden><p class="hint">Un programme possible (il y en a d’autres) :</p>${listing(d.solution)}</div>
+  </section>`).join('');
+
+  function majBilan() {
+    const n = reussis.filter(Boolean).length;
+    document.getElementById('compte').textContent = n + ' / ' + DEFIS.length;
+    document.getElementById('pastilles').innerHTML = DEFIS.map((d, i) => `<a href="#defi-${i + 1}" class="${reussis[i] ? 'reussi' : ''}" title="Défi ${i + 1} : ${esc(d.titre)}${reussis[i] ? ' (réussi)' : ''}">${i + 1}</a>`).join('');
+  }
+  majBilan();
+
+  function erreurDans(e, msg) { e.textContent = msg || ''; e.hidden = !msg; }
+
+  // Tab, Shift+Tab and Enter keep Python indentation.
+  function toucheCode(ta, e, apres) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
+      if (e.shiftKey) { const debut = v.lastIndexOf('\n', a - 1) + 1, n = (v.slice(debut).match(/^ {1,4}/) || [''])[0].length; ta.value = v.slice(0, debut) + v.slice(debut + n); ta.selectionStart = ta.selectionEnd = Math.max(debut, a - n); }
+      else { ta.value = v.slice(0, a) + '    ' + v.slice(b); ta.selectionStart = ta.selectionEnd = a + 4; }
+      apres(); return;
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      const a = ta.selectionStart, v = ta.value, debut = v.lastIndexOf('\n', a - 1) + 1, ligne = v.slice(debut, a);
+      let ind = (ligne.match(/^ */) || [''])[0];
+      if (/:\s*$/.test(ligne)) ind += '    ';
+      ta.value = v.slice(0, a) + '\n' + ind + v.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = a + 1 + ind.length;
+      apres();
+    }
+  }
+
+  document.querySelectorAll('textarea.code').forEach(ta => {
+    const i = +ta.dataset.i, gut = document.getElementById('gut-' + i);
+    const ajuster = () => { const n = ta.value.split('\n').length; ta.rows = Math.max(n + 1, 7); gut.textContent = Array.from({ length: n }, (_, k) => k + 1).join('\n'); };
+    const changer = () => { codes[i] = ta.value; garder(cle('code', i), ta.value); ajuster(); };
+    ta.oninput = changer;
+    ta.onkeydown = e => { if (e.key === 'Escape') { ta.blur(); return; } toucheCode(ta, e, changer); };
+    ajuster();
+  });
+
+  const occupe = on => document.querySelectorAll('[data-run],[data-check]').forEach(b => { b.disabled = on; });
+
+  document.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.run, c = document.getElementById('con-' + i), e = document.getElementById('err-' + i);
+    occupe(true); erreurDans(e, ''); c.innerHTML = '<span class="info">⏳ Démarrage de Python… (quelques secondes la première fois)</span>';
+    try {
+      const r = await PYTHON.interactif(codes[i], c);
+      if (r.annule) return;
+      const ex = r.stopped ? null : PYTHON.explain(r.error);
+      const msg = r.stopped ? '⏱ Ton programme a été arrêté : il tournait trop longtemps.' : ex ? '⚠ ' + ex.text : '';
+      c.innerHTML = r.out ? esc(r.out) : (msg ? '' : '<span class="vide">(Ton programme n’a rien affiché.)</span>');
+      erreurDans(e, msg);
+    } catch (err) { c.innerHTML = ''; erreurDans(e, PYTHON.messageDemarrage(err)); }
+    finally { occupe(false); }
+  });
+
+  document.querySelectorAll('[data-check]').forEach(b => b.onclick = async () => {
+    const i = +b.dataset.check, d = DEFIS[i], c = document.getElementById('con-' + i), box = document.getElementById('ver-' + i);
+    if (!codes[i].trim()) { box.innerHTML = '<div class="feedback no"><b>Écris d’abord ton programme dans l’éditeur.</b></div>'; return; }
+    occupe(true); erreurDans(document.getElementById('err-' + i), ''); c.innerHTML = '<span class="info">⏳ Vérification en cours…</span>';
+    try {
+      const manque = (d.require || []).find(r => !new RegExp(r.re, 'm').test(codes[i]));
+      const res = [];
+      for (const t of d.tests) {
+        const r = await PYTHON.run(codes[i], t.in, false);
+        const ex = r.stopped ? null : PYTHON.explain(r.error);
+        res.push({ t, r, ex, ok: !r.stopped && !ex && norm(r.out) === norm(t.out) });
+        if (r.stopped) break;
+      }
+      c.innerHTML = '<span class="vide">Vérification terminée : les résultats sont sous l’éditeur.</span>';
+      const tous = res.length === d.tests.length && res.every(x => x.ok);
+      essais[i] = true; garder(cle('essai', i), '1');
+      const btnSol = document.querySelector(`[data-solution="${i}"]`); btnSol.disabled = false; btnSol.removeAttribute('title');
+      const avec = t => 'Si l’utilisateur tape ' + t.in.map(x => '« ' + x + ' »').join(' puis ');
+      const nb = res.filter(x => x.ok).length;
+      if (tous && !manque) {
+        reussis[i] = true; garder(cle('ok', i), '1');
+        document.getElementById('defi-' + (i + 1)).classList.add('reussi');
+        document.getElementById('etat-' + i).textContent = '✓ Réussi';
+        const suivant = i + 1 < DEFIS.length ? ` <a href="#defi-${i + 2}" style="color:var(--gold)">Passe au défi ${i + 2} →</a>` : ' Tu as terminé tous les défis. Bravo !';
+        box.innerHTML = `<div class="feedback good"><b>✓ Défi réussi : ton programme passe les ${d.tests.length} tests.</b><p>${suivant}</p></div>`;
+        majBilan();
+      } else {
+        box.innerHTML = `<div class="feedback no"><b>↻ ${nb} test${nb > 1 ? 's' : ''} réussi${nb > 1 ? 's' : ''} sur ${d.tests.length}</b>${manque && nb === d.tests.length ? `<p>${manque.msg}</p>` : ''}<ul class="tests">${res.map(x => x.ok ? `<li class="ok">✓ ${esc(avec(x.t))}</li>`
+          : `<li class="ko">✗ ${esc(avec(x.t))}${x.r.stopped ? ' : le programme a été arrêté (trop long).' : x.ex ? ' : ' + esc(x.ex.text) : ''}${!x.r.stopped && !x.ex ? `<pre>Attendu :\n${esc(x.t.out)}\n\nObtenu :\n${esc(x.r.out.trim() || '(rien)')}</pre>` : ''}</li>`).join('')}</ul>${manque && nb < d.tests.length ? `<p>${manque.msg}</p>` : ''}</div>`;
+      }
+    } catch (err) { c.innerHTML = ''; erreurDans(document.getElementById('err-' + i), PYTHON.messageDemarrage(err)); }
+    finally { occupe(false); }
+  });
+
+  document.querySelectorAll('[data-indice]').forEach(b => b.onclick = () => { const el = document.getElementById('ind-' + b.dataset.indice); el.hidden = !el.hidden; });
+  document.querySelectorAll('[data-solution]').forEach(b => b.onclick = () => { const el = document.getElementById('sol-' + b.dataset.solution); el.hidden = !el.hidden; b.textContent = el.hidden ? '👁 Voir une solution' : '🙈 Cacher la solution'; });
+
+  PYTHON.prepare().catch(() => {});
+})();
+</script>
+</body>
+</html>

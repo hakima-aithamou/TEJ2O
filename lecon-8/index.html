@@ -1,0 +1,423 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Leçon 2 — Les variables</title>
+<link rel="stylesheet" href="../algo/lecon.css"></head><body data-activity="lesson8"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav><main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Leçon 2 — Les variables</div></div><span class="pill">Unité 5</span></header><div class="intro"><div><h1>Ranger et changer des données</h1><div class="small">Une vidéo avec son résumé, des questions pour vérifier ta compréhension, puis un devoir de dix questions.</div></div><div class="small" id="stepLabel"></div></div><div class="tabs" id="tabs"></div><div class="progress"><div class="fill" id="fill"></div></div><section id="content" aria-live="polite"></section><div class="nav"><button id="prev">← Précédent</button><span class="hint" id="navHint"></span><button id="next">Suivant →</button></div><div class="footer">TEJ2O · Unité 5 · Algorithmes et Python</div></main>
+<script>
+const LECON = {
+ "num": 8,
+ "aff": 2,
+ "titre": "Les variables",
+ "labels": [
+  "1 · Vidéo et résumé",
+  "2 · Questions",
+  "Devoir · 10 questions"
+ ],
+ "stages": [
+  {
+   "type": "video",
+   "title": "Vidéo : les variables",
+   "scenes": [
+    {
+     "titre": "Leçon 2 · Algorithmes",
+     "sous": "Les variables",
+     "dit": "Bienvenue ! Dans cette leçon, tu vas découvrir les variables : comment un algorithme garde des valeurs en mémoire."
+    },
+    {
+     "titre": "Une variable",
+     "sous": "Une boîte avec une étiquette",
+     "dit": "Une **variable** est une case de mémoire qui porte un **nom**. C’est comme une boîte avec une étiquette : on y range une valeur, et cette valeur **peut changer**."
+    },
+    {
+     "code": "score ← 0",
+     "note": "`score` = le nom · `0` = la valeur",
+     "dit": "Dans un jeu, le joueur commence avec 0 point. On crée une variable score qui reçoit 0."
+    },
+    {
+     "code": "score ← 0\nscore ← score + 10\nscore ← score + 10\nAFFICHER score",
+     "sortie": "20",
+     "dit": "Chaque pièce ramassée donne 10 points. La variable garde le score actuel et le modifie. À la fin, on affiche 20."
+    },
+    {
+     "titre": "Les types",
+     "sous": "Entier · flottant · chaîne · booléen",
+     "dit": "Chaque valeur a un **type**. Il y en a quatre à connaître."
+    },
+    {
+     "code": "age ← 15\nprix ← 4.99\nnom ← « Maya »\nconnecte ← VRAI",
+     "note": "int · float · str · bool",
+     "dit": "age est un **entier** : un nombre sans virgule. prix est un **flottant** : un nombre décimal, écrit avec un point. nom est une **chaîne** : du texte entre guillemets. Et connecte est un **booléen** : vrai ou faux."
+    },
+    {
+     "code": "a ← 42\nb ← « 42 »",
+     "note": "Le type dépend de la **valeur**",
+     "dit": "Attention : 42 sans guillemets est un nombre. Avec des guillemets, c’est du texte. On ne peut pas calculer avec du texte."
+    },
+    {
+     "titre": "L’affectation",
+     "sous": "Donner une valeur à une variable",
+     "dit": "La flèche s’appelle l’**affectation** : X flèche 7 se lit « X prend la valeur 7 »."
+    },
+    {
+     "code": "X ← 7\nX ← X × 5\nX ← X + 4\nAFFICHER X",
+     "sortie": "39",
+     "note": "7 → 35 → 39",
+     "dit": "Suis la boîte X. Elle reçoit 7. Puis X fois 5 : 35. Puis 35 plus 4 : 39. Chaque nouvelle valeur **remplace** l’ancienne : la boîte n’en garde qu’une."
+    },
+    {
+     "code": "p ← 0\np ← p + 1\np ← p + 1\nAFFICHER p",
+     "sortie": "2",
+     "note": "`p ← p + 1` : on **incrémente** p",
+     "dit": "Quand on ajoute 1 à une variable, on dit qu’on l’**incrémente**. C’est la base des **compteurs**."
+    },
+    {
+     "titre": "Bien nommer",
+     "sous": "Un nom valide et clair",
+     "dit": "Le nom d’une variable suit des règles."
+    },
+    {
+     "code": "nombre eleves     ✗ une espace\n2points           ✗ commence par un chiffre\nif                ✗ mot réservé\nnombre_eleves     ✓ valide et clair",
+     "dit": "Pas d’espace : on utilise le trait de soulignement. Le nom commence par une lettre, pas par un chiffre. Et on évite les mots réservés du langage, comme if ou for."
+    },
+    {
+     "code": "a ← 15\nage_joueur ← 15",
+     "dit": "Un bon nom dit ce qu’il y a dans la boîte. age joueur est beaucoup plus clair que a : ton algorithme sera plus facile à lire et à corriger."
+    },
+    {
+     "titre": "À retenir",
+     "sous": "Une boîte · un nom · une valeur qui peut changer",
+     "dit": "À retenir : une variable est une boîte avec un nom. Elle reçoit une valeur avec la flèche, et la nouvelle valeur remplace l’ancienne. Lis le résumé, puis réponds aux questions !"
+    }
+   ],
+   "resume": {
+    "points": [
+     "Une **variable** est une case de mémoire **nommée** qui garde une valeur ; cette valeur **peut changer**.",
+     "`X ← 7` : X **prend la valeur** 7. Une nouvelle valeur **remplace** l’ancienne.",
+     "Quatre types : **entier**, **flottant**, **chaîne**, **booléen**.",
+     "`p ← p + 1` **incrémente** p : c’est la base des compteurs.",
+     "Un bon nom : sans espace, commence par une lettre, pas un mot réservé, et dit ce que contient la boîte."
+    ],
+    "parties": [
+     {
+      "t": "Qu’est-ce qu’une variable ?",
+      "points": [
+       "Une **variable** est une case de mémoire qui porte un **nom**.",
+       "C’est comme une boîte avec une étiquette : on y range une **valeur**, et cette valeur **peut changer**."
+      ],
+      "exemples": [
+       {
+        "t": "Créer une variable",
+        "code": "score ← 0",
+        "desc": "`score` est le **nom** de la variable · `0` est sa **valeur**."
+       }
+      ]
+     },
+     {
+      "t": "Donner une valeur : l’affectation ←",
+      "points": [
+       "`X ← 7` se lit : « X **prend la valeur** 7 ».",
+       "Quand on donne une nouvelle valeur, elle **remplace** l’ancienne."
+      ],
+      "exemples": [
+       {
+        "t": "La nouvelle valeur remplace l’ancienne",
+        "code": "X ← 7\nX ← 12\nAFFICHER X",
+        "sortie": "12"
+       }
+      ]
+     },
+     {
+      "t": "Les quatre types de valeurs",
+      "points": [
+       "Chaque valeur a un **type**. Le type dépend de la **valeur** rangée dans la variable."
+      ],
+      "exemples": [
+       {
+        "t": "1. Entier (int)",
+        "desc": "Un nombre **sans virgule**.",
+        "code": "age ← 15"
+       },
+       {
+        "t": "2. Flottant (float)",
+        "desc": "Un nombre **décimal**, écrit avec un **point**.",
+        "code": "prix ← 4.99"
+       },
+       {
+        "t": "3. Chaîne (str)",
+        "desc": "Du **texte**, entre guillemets.",
+        "code": "nom ← « Maya »"
+       },
+       {
+        "t": "4. Booléen (bool)",
+        "desc": "Seulement **VRAI** ou **FAUX**.",
+        "code": "connecte ← VRAI"
+       },
+       {
+        "t": "Attention aux guillemets",
+        "code": "a ← 42\nb ← « 42 »",
+        "desc": "`a` est un **entier** (un nombre) · `b` est une **chaîne** (du texte)."
+       }
+      ]
+     },
+     {
+      "t": "Modifier une variable : incrémenter",
+      "points": [
+       "`p ← p + 1` ajoute 1 à la valeur de p : on dit qu’on **incrémente** p.",
+       "C’est la base des **compteurs** et des **scores**."
+      ],
+      "exemples": [
+       {
+        "t": "Un score qui augmente",
+        "desc": "Chaque pièce ramassée donne 10 points.",
+        "code": "score ← 0\nscore ← score + 10\nscore ← score + 10\nAFFICHER score",
+        "sortie": "20"
+       }
+      ]
+     },
+     {
+      "t": "Bien nommer une variable",
+      "points": [
+       "Pas d’espace (on utilise `_`).",
+       "Commence par une **lettre**.",
+       "Pas un mot réservé (SI, SINON, POUR, AFFICHER…).",
+       "Dit ce que contient la boîte."
+      ],
+      "exemples": [
+       {
+        "t": "Bons et mauvais noms",
+        "lignes": [
+         "✓ `nombre_eleves`",
+         "✓ `note2`",
+         "✗ `nombre eleves` (espace)",
+         "✗ `2e_note` (commence par un chiffre)",
+         "✗ `SI` (mot réservé)"
+        ]
+       }
+      ]
+     }
+    ],
+    "retenir": "Une variable = un **nom** + une **valeur** qui peut changer. La flèche `←` donne une valeur ; la nouvelle valeur remplace l’ancienne."
+   },
+   "fichier": "algorithme",
+   "console": "Résultat"
+  },
+  {
+   "type": "quiz",
+   "title": "Questions sur la vidéo",
+   "questions": [
+    {
+     "doc": "Jeu à analyser",
+     "sample": [
+      "Au début de la partie, le joueur a 0 point.",
+      "Chaque pièce ramassée donne 10 points.",
+      "À la fin, le jeu affiche le total des points."
+     ],
+     "consigne": "Pourquoi ce jeu a-t-il besoin d’une variable `score` ?",
+     "opts": [
+      "Parce que le nombre de points change pendant la partie et doit rester en mémoire jusqu’à la fin.",
+      "Parce qu’un jeu doit toujours avoir au moins une variable, même inutile.",
+      "Parce que le score ne change jamais.",
+      "Pour afficher le nom du joueur."
+     ],
+     "correct": 0,
+     "why": "Le score commence à 0 et augmente de 10 à chaque pièce : il faut une boîte pour garder la valeur actuelle et la modifier. C’est exactement le rôle d’une variable."
+    },
+    {
+     "doc": "Variables à analyser",
+     "code": "age ← 15\nprix ← 4.99\nnom ← \"Algorithme\"\nconnecte ← True",
+     "consigne": "Quel est le type de la variable `prix` ?",
+     "opts": [
+      "Entier (int)",
+      "Flottant (float)",
+      "Chaîne (str)",
+      "Booléen (bool)"
+     ],
+     "correct": 1,
+     "why": "4.99 est un nombre décimal : c’est un flottant. age est un entier, nom une chaîne de caractères et connecte un booléen."
+    },
+    {
+     "doc": "Évolution de la variable X",
+     "consigne": "L’algorithme fait `X ← 7`, puis `X ← X × 5`, puis `X ← X + 4`. Si on remplace la première ligne par `X ← 2`, quelle est la valeur finale de X ?",
+     "opts": [
+      "39",
+      "14",
+      "11",
+      "10"
+     ],
+     "correct": 1,
+     "why": "X vaut 2, puis 2 × 5 = 10, puis 10 + 4 = 14. Les mêmes instructions donnent un autre résultat avec une autre valeur de départ : c’est ce qui rend un algorithme utile."
+    },
+    {
+     "doc": "Noms proposés par une équipe",
+     "sample": [
+      "nombre eleves",
+      "2points",
+      "if",
+      "nombre_eleves"
+     ],
+     "consigne": "Lequel de ces noms est à la fois valide et clair ?",
+     "opts": [
+      "nombre eleves",
+      "2points",
+      "if",
+      "nombre_eleves"
+     ],
+     "correct": 3,
+     "why": "« nombre eleves » contient une espace, « 2points » commence par un chiffre et « if » est un mot réservé. « nombre_eleves » est valide et dit clairement ce qu’il contient."
+    },
+    {
+     "code": "a ← 5\nb ← a\na ← 8\nAFFICHER b",
+     "consigne": "Qu’affiche cet algorithme ?",
+     "opts": [
+      "5",
+      "8",
+      "13",
+      "a"
+     ],
+     "correct": 0,
+     "why": "b reçoit la valeur de a au moment de la 2e ligne, donc 5. Changer a ensuite ne change pas b."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  [
+   "Qu’est-ce qu’une variable ?",
+   [
+    "Une instruction qui affiche un message",
+    "Une case mémoire nommée qui garde une valeur qui peut changer",
+    "Un nombre qui ne change jamais",
+    "Un symbole mathématique"
+   ],
+   1,
+   "Une variable est une boîte avec un nom ; sa valeur peut changer pendant l’exécution de l’algorithme."
+  ],
+  [
+   "Quel type convient pour la valeur 3.14 ?",
+   [
+    "Entier (int)",
+    "Chaîne (str)",
+    "Flottant (float)",
+    "Booléen (bool)"
+   ],
+   2,
+   "3.14 est un nombre décimal : c’est un flottant (float)."
+  ],
+  [
+   "Quel type convient pour la valeur \"Bonjour\" ?",
+   [
+    "Chaîne (str)",
+    "Entier (int)",
+    "Flottant (float)",
+    "Booléen (bool)"
+   ],
+   0,
+   "Du texte entre guillemets est une chaîne de caractères (str)."
+  ],
+  [
+   "Une variable indique si l’élève est connecté (vrai ou faux). Quel est son type ?",
+   [
+    "Entier (int)",
+    "Booléen (bool)",
+    "Chaîne (str)",
+    "Flottant (float)"
+   ],
+   1,
+   "Une valeur qui ne peut être que vraie ou fausse (True ou False) est un booléen."
+  ],
+  [
+   "Qu’affiche ce pseudocode ?",
+   [
+    "4",
+    "12",
+    "10",
+    "14"
+   ],
+   2,
+   "X vaut 4, puis 4 × 3 = 12, puis 12 − 2 = 10.",
+   "X ← 4\nX ← X × 3\nX ← X − 2\nAFFICHER X"
+  ],
+  [
+   "Qu’affiche ce pseudocode ?",
+   [
+    "10",
+    "14",
+    "7",
+    "9"
+   ],
+   1,
+   "a ← 5 + 2 = 7, puis b ← 7 × 2 = 14. On utilise toujours la valeur la plus récente de chaque variable.",
+   "a ← 5\nb ← 2\na ← a + b\nb ← a × b\nAFFICHER b"
+  ],
+  [
+   "Que fait l’instruction p ← p + 1 ?",
+   [
+    "Elle remet p à 1",
+    "Elle augmente p de 1",
+    "Elle compare p et 1",
+    "Elle crée une deuxième variable p"
+   ],
+   1,
+   "Elle prend la valeur actuelle de p, ajoute 1 et range le résultat dans p : on incrémente p. C’est ce que fait un compteur."
+  ],
+  [
+   "Lequel de ces noms de variable n’est PAS valide ?",
+   [
+    "score",
+    "nombre_eleves",
+    "_total",
+    "prix final"
+   ],
+   3,
+   "Un nom de variable ne peut pas contenir d’espace. On écrirait prix_final."
+  ],
+  [
+   "L’utilisateur entre 20. Qu’affiche cet algorithme ?",
+   [
+    "3",
+    "4",
+    "5",
+    "10"
+   ],
+   1,
+   "X : 20 → 10 → 5 → 4 et p : 0 → 1 → 2 → 3. On affiche X, qui vaut 4 à la fin (3 est la valeur de p).",
+   "LIRE X\np ← 0\nX ← X ÷ 2\np ← p + 1\nX ← X ÷ 2\np ← p + 1\nX ← X − 1\np ← p + 1\nAFFICHER X"
+  ],
+  [
+   "Pourquoi préférer points_de_force plutôt que x comme nom de variable ?",
+   [
+    "Parce que x est un mot réservé",
+    "Parce que les noms courts sont interdits",
+    "Parce que le nom dit ce que contient la variable : l’algorithme est plus facile à lire et à corriger",
+    "Parce que l’ordinateur calcule plus vite avec les noms longs"
+   ],
+   2,
+   "x est valide, mais il ne dit rien. Un nom explicite aide toute personne qui lit l’algorithme, y compris toi plus tard."
+  ]
+ ],
+ "ecrire": [
+  {
+   "titre": "Le score d’un jeu",
+   "enonce": "Le score commence à 0. Le joueur ramasse 3 pièces de 10 points chacune. Écris l’algorithme qui met à jour la variable score après chaque pièce, puis affiche le score.",
+   "verif": [
+    "score ← 0 au début",
+    "score ← score + 10 trois fois",
+    "AFFICHER score à la fin (30)"
+   ],
+   "modele": "score ← 0\nscore ← score + 10\nscore ← score + 10\nscore ← score + 10\nAFFICHER score",
+   "depart": "// Départ : le score vaut 0\n\n// 1re pièce : ajoute 10 au score\n\n// 2e pièce : ajoute 10 au score\n\n// 3e pièce : ajoute 10 au score\n\n// Sortie : le score\n\n"
+  },
+  {
+   "titre": "Échanger deux variables",
+   "enonce": "a contient 5 et b contient 9. Écris un algorithme qui échange leurs valeurs (a doit contenir 9 et b doit contenir 5). Aide : utilise une troisième variable temp.",
+   "verif": [
+    "garder la valeur de a dans temp avant de la remplacer",
+    "a ← b",
+    "b ← temp"
+   ],
+   "modele": "a ← 5\nb ← 9\ntemp ← a\na ← b\nb ← temp\nAFFICHER a, b",
+   "depart": "// Départ : a vaut 5 et b vaut 9\n\n// Garde la valeur de a dans temp\n\n// Mets la valeur de b dans a\n\n// Mets la valeur de temp dans b\n\n// Sortie : a et b\n\n"
+  }
+ ]
+};
+</script>
+<script src="../algo/python.js"></script>
+<script src="../algo/lecon.js"></script>
+<script src="../corrige-questions.js"></script><script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;const c=window.TEJ2O?.corrige;if(c){openCorrige(c)}else if(new URLSearchParams(location.search).has("devoir")&&(window.TEJ2O?.teacher||window.TEJ2O?.homeworkOpen))go(stages.length)}catch(err){console.error("Accès TEJ2O",err);const box=document.createElement("aside");box.style="padding:18px;margin:16px;border:2px solid #d5a83b;background:#163a2e;color:#fff";box.textContent="Impossible de vérifier l’accès à cette leçon. Vérifie Internet et ouvre le site depuis son adresse HTTPS.";document.body.prepend(box)}</script><script src="../mes-documents.js"></script><script src="../telecharger.js"></script></body></html>

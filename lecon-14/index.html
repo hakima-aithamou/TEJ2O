@@ -1,0 +1,491 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Leçon 8 — Python : les fonctions print et input</title>
+<link rel="stylesheet" href="../algo/lecon.css"></head><body data-activity="lesson14"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav><main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Leçon 8 — Python : les fonctions print et input</div></div><span class="pill">Unité 5</span></header><div class="intro"><div><h1>Afficher et demander</h1><div class="small">Une vidéo avec son résumé, des questions pour vérifier ta compréhension, puis un devoir : dix questions, puis cinq programmes du plus facile au plus difficile.</div></div><div class="small" id="stepLabel"></div></div><div class="tabs" id="tabs"></div><div class="progress"><div class="fill" id="fill"></div></div><section id="content" aria-live="polite"></section><div class="nav"><button id="prev">← Précédent</button><span class="hint" id="navHint"></span><button id="next">Suivant →</button></div><div class="footer">TEJ2O · Unité 5 · Algorithmes et Python</div></main>
+<script>
+const LECON = {
+ "num": 14,
+ "aff": 8,
+ "titre": "Python : les fonctions print et input",
+ "labels": [
+  "1 · Vidéo et résumé",
+  "2 · Questions",
+  "Devoir · 10 questions + 5 programmes"
+ ],
+ "stages": [
+  {
+   "type": "video",
+   "title": "Vidéo : les fonctions print et input",
+   "scenes": [
+    {
+     "titre": "Leçon 8 · Python",
+     "sous": "Les fonctions print et input",
+     "dit": "Bienvenue ! Dans cette leçon, tu vas apprendre à afficher des messages avec print, et à poser des questions à l’utilisateur avec input."
+    },
+    {
+     "code": "print(\"Bonjour\")",
+     "sortie": "Bonjour",
+     "note": "`print` · `( )` · `\"texte\"`",
+     "dit": "**print** est une **fonction** : un outil déjà prêt dans Python. On écrit son nom, puis des **parenthèses**. Le texte à afficher s’écrit **entre guillemets**."
+    },
+    {
+     "code": "print(\"Bonjour\")\nprint()\nprint(\"Bonne journée\")",
+     "sortie": "Bonjour\n\nBonne journée",
+     "dit": "Chaque print affiche **une ligne**. Et print avec des parenthèses vides affiche une ligne vide."
+    },
+    {
+     "code": "print(Bonjour)",
+     "sortie": "",
+     "erreur": "NameError : name 'Bonjour' is not defined",
+     "dit": "Attention aux oublis ! Sans guillemets, Python croit que Bonjour est une variable, et il ne la trouve pas."
+    },
+    {
+     "titre": "Afficher une variable",
+     "sous": "Avec ou sans guillemets",
+     "dit": "print peut aussi afficher la valeur d’une variable."
+    },
+    {
+     "code": "nom = \"Maya\"\nprint(nom)\nprint(\"nom\")",
+     "sortie": "Maya\nnom",
+     "note": "Guillemets = texte · pas de guillemets = valeur",
+     "dit": "**Sans guillemets**, print affiche la **valeur** de la variable : Maya. **Avec des guillemets**, il affiche le texte tel quel : le mot nom."
+    },
+    {
+     "code": "prix = 6\nprint(\"Prix :\", prix, \"$\")\nprint(\"Pour deux :\", prix * 2, \"$\")",
+     "sortie": "Prix : 6 $\nPour deux : 12 $",
+     "dit": "Pour afficher plusieurs choses, on les sépare par des **virgules** : Python met un espace entre elles. On peut même afficher le résultat d’un calcul."
+    },
+    {
+     "titre": "Demander avec input",
+     "sous": "Poser une question à l’utilisateur",
+     "dit": "**input** est aussi une fonction. Elle affiche une question, puis **attend** que l’utilisateur tape sa réponse."
+    },
+    {
+     "code": "nom = input(\"Ton nom ? \")\nprint(\"Bonjour\", nom)",
+     "note": "`variable = input(\"question \")`",
+     "dit": "La réponse est rangée dans une **variable**, à gauche du signe égal. Laisse une espace à la fin de la question, pour que la réponse ne soit pas collée."
+    },
+    {
+     "code": "nom = input(\"Ton nom ? \")\nprint(\"Bonjour\", nom)",
+     "sortie": "Ton nom ? Léo\nBonjour Léo",
+     "dit": "L’utilisateur tape Léo, puis appuie sur Entrée. Le programme continue et affiche Bonjour Léo."
+    },
+    {
+     "titre": "input et les nombres",
+     "sous": "int et float",
+     "dit": "Attention : input donne **toujours du texte**, même si l’utilisateur tape un nombre."
+    },
+    {
+     "code": "age = input(\"Ton âge ? \")\nprint(age + 1)",
+     "sortie": "Ton âge ? 15",
+     "erreur": "TypeError : can only concatenate str (not \"int\") to str",
+     "dit": "Ici, l’utilisateur tape 15. Mais age contient le texte 15, pas le nombre : Python refuse d’additionner du texte et un nombre."
+    },
+    {
+     "code": "age = int(input(\"Ton âge ? \"))\nprint(age + 1)",
+     "sortie": "Ton âge ? 15\n16",
+     "note": "`int(input(\"...\"))` → **deux** `)`",
+     "dit": "On transforme le texte en nombre avec **int**, pour un entier. On met input **à l’intérieur** de int. Attention aux **deux** parenthèses fermantes à la fin."
+    },
+    {
+     "code": "prix = float(input(\"Prix ? \"))\nprint(\"Double :\", prix * 2)",
+     "sortie": "Prix ? 2.5\nDouble : 5.0",
+     "dit": "Pour un nombre décimal, on utilise **float**. Avec 2.5, le double est 5.0."
+    },
+    {
+     "titre": "À retenir",
+     "sous": "print affiche · input demande · int et float transforment",
+     "dit": "À retenir : print affiche, avec des guillemets pour le texte. input pose une question et range la réponse dans une variable. Et pour calculer, on transforme la réponse avec int ou float. Lis le résumé, puis réponds aux questions !"
+    }
+   ],
+   "resume": {
+    "points": [
+     "`print(\"texte\")` affiche une ligne ; `print()` affiche une ligne vide.",
+     "Avec des **guillemets**, print affiche le texte tel quel ; **sans guillemets**, la **valeur** de la variable.",
+     "Des **virgules** séparent plusieurs éléments : `print(\"Prix :\", prix, \"$\")`. Python met une espace entre eux.",
+     "`nom = input(\"Ton nom ? \")` affiche la question et range la réponse (du **texte**) dans la variable.",
+     "Pour calculer : `int(input(\"...\"))` pour un entier, `float(input(\"...\"))` pour un décimal."
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "title": "Questions sur la vidéo",
+   "questions": [
+    {
+     "code": "ville = \"Toronto\"\nprint(\"ville\")",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "Toronto",
+      "ville",
+      "\"ville\"",
+      "Une erreur"
+     ],
+     "correct": 1,
+     "why": "Avec des guillemets, print affiche le texte tel quel : le mot ville. Pour afficher Toronto, il faut écrire print(ville), sans guillemets."
+    },
+    {
+     "code": "points = 40\nprint(\"Total :\", points + 5)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "Total : points + 5",
+      "Total : 45",
+      "Total :45",
+      "Total : 40 5"
+     ],
+     "correct": 1,
+     "why": "Python calcule points + 5 = 45, puis l’affiche après le texte. La virgule ajoute une espace entre les deux."
+    },
+    {
+     "consigne": "Quelle ligne demande le nom de l’utilisateur et le range dans la variable nom ?",
+     "opts": [
+      "input(\"Ton nom ? \") = nom",
+      "nom = input(\"Ton nom ? \")",
+      "nom = print(\"Ton nom ? \")",
+      "input(nom)"
+     ],
+     "correct": 1,
+     "why": "La variable est à gauche du signe égal, et input, avec sa question, à droite. print affiche, mais ne lit rien."
+    },
+    {
+     "code": "n = input(\"Un nombre ? \")\nprint(n * 2)",
+     "consigne": "L’utilisateur tape 4. Qu’affiche la dernière ligne ?",
+     "opts": [
+      "8",
+      "44",
+      "4 4",
+      "n2"
+     ],
+     "correct": 1,
+     "why": "input donne du texte : n vaut \"4\". Multiplier un texte par 2 le répète : \"44\". Avec int(input(...)), on obtiendrait 8."
+    },
+    {
+     "consigne": "Quelle ligne est correcte pour lire un prix décimal ?",
+     "opts": [
+      "prix = float(input(\"Prix ? \")",
+      "prix = float(input(\"Prix ? \"))",
+      "prix = input(float(\"Prix ? \"))",
+      "prix = int(input(\"Prix ? \"))"
+     ],
+     "correct": 1,
+     "why": "float entoure input, et il faut deux parenthèses fermantes. int ne garderait que la partie entière d’un nombre comme 2.5 (et refuserait même de le lire)."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  [
+   "Quelle ligne affiche correctement Bonjour ?",
+   [
+    "Print(\"Bonjour\")",
+    "print(Bonjour)",
+    "print(\"Bonjour\")",
+    "print \"Bonjour\""
+   ],
+   2,
+   "Le nom en minuscules, des parenthèses et le texte entre guillemets."
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "Bonjour nom",
+    "Bonjour Sam",
+    "BonjourSam",
+    "Une erreur"
+   ],
+   1,
+   "nom n’est pas entre guillemets : Python affiche sa valeur. La virgule ajoute un espace.",
+   "nom = \"Sam\"\nprint(\"Bonjour\", nom)"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "ville",
+    "Montréal",
+    "\"ville\"",
+    "Une erreur"
+   ],
+   0,
+   "Avec des guillemets, print affiche le texte tel quel, pas la valeur de la variable.",
+   "ville = \"Montréal\"\nprint(\"ville\")"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "prix * 3",
+    "12",
+    "4 3",
+    "43"
+   ],
+   1,
+   "prix * 3 n’est pas entre guillemets : Python calcule 4 × 3 = 12.",
+   "prix = 4\nprint(prix * 3)"
+  ],
+  [
+   "Que fait input(\"Ton âge ? \") ?",
+   [
+    "Il affiche la question et attend la réponse",
+    "Il calcule l’âge",
+    "Il affiche seulement la question",
+    "Il crée une erreur"
+   ],
+   0,
+   "input affiche la question, puis attend que l’utilisateur tape sa réponse."
+  ],
+  [
+   "Pourquoi écrit-on int(input(...)) pour lire un âge ?",
+   [
+    "Pour que la question s’affiche",
+    "Parce que input donne du texte et qu’on veut un nombre pour calculer",
+    "Pour que l’âge soit positif",
+    "Ce n’est jamais nécessaire"
+   ],
+   1,
+   "input donne toujours du texte. int(...) le transforme en nombre entier."
+  ],
+  [
+   "L’utilisateur tape 5 puis 3. Qu’affiche ce programme ?",
+   [
+    "8",
+    "53",
+    "Une erreur",
+    "5 3"
+   ],
+   1,
+   "Sans int, a et b sont du texte : \"5\" + \"3\" colle les deux textes.",
+   "a = input()\nb = input()\nprint(a + b)"
+  ],
+  [
+   "Quelle ligne lit un nombre décimal, comme 1.75 ?",
+   [
+    "t = int(input(\"Taille ? \"))",
+    "t = float(input(\"Taille ? \"))",
+    "t = input(float(\"Taille ? \"))",
+    "t = decimal(\"Taille ? \")"
+   ],
+   1,
+   "float(...) transforme le texte en nombre décimal. int(\"1.75\") donnerait une erreur."
+  ],
+  [
+   "Il manque quelque chose dans cette ligne. Quoi ?",
+   [
+    "Une parenthèse fermante",
+    "Des guillemets",
+    "Un deux-points",
+    "Rien"
+   ],
+   0,
+   "Il faut deux parenthèses fermantes : une pour input, une pour int.",
+   "n = int(input(\"Nombre ? \")"
+  ],
+  [
+   "L’utilisateur tape 10. Qu’affiche ce programme ?",
+   [
+    "10",
+    "15",
+    "Total : 15",
+    "Total : 105"
+   ],
+   2,
+   "n vaut 10 (un nombre grâce à int). On affiche le texte \"Total :\" puis 10 + 5 = 15.",
+   "n = int(input(\"n ? \"))\nprint(\"Total :\", n + 5)"
+  ]
+ ],
+ "ecrire": [
+  {
+   "py": true,
+   "titre": "Bonjour !",
+   "enonce": "Demande le prénom, puis affiche « Bonjour » avec le prénom.\nSi l’utilisateur tape Léa, à l’écran :\n    Bonjour Léa !",
+   "depart": "# Entrée : le prénom\n\n# Traitement : rien à calculer\n\n# Sortie : la phrase\n",
+   "entrees": [
+    "Léa"
+   ],
+   "require": [
+    {
+     "re": "input\\s*\\(",
+     "msg": "Lis le prénom avec `input(...)`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "Léa"
+     ],
+     "out": "Bonjour Léa !"
+    },
+    {
+     "in": [
+      "Sam"
+     ],
+     "out": "Bonjour Sam !"
+    }
+   ],
+   "verif": [
+    "`prenom = input(...)`",
+    "`print(\"Bonjour\", prenom, \"!\")` avec la variable sans guillemets"
+   ],
+   "modele": "prenom = input(\"Ton prénom ? \")\nprint(\"Bonjour\", prenom, \"!\")"
+  },
+  {
+   "titre": "Des minutes aux secondes",
+   "py": true,
+   "enonce": "Demande un nombre de minutes (entier). Affiche le nombre de secondes (1 minute = 60 secondes).\nSi l’utilisateur tape 3, à l’écran :\n    3 minutes = 180 secondes",
+   "depart": "# Entrée : le nombre de minutes (int)\n\n# Traitement : calcule les secondes\n\n# Sortie : la phrase\n",
+   "entrees": [
+    "3"
+   ],
+   "require": [
+    {
+     "re": "int\\s*\\(\\s*input",
+     "msg": "Le nombre de minutes est un nombre : lis-le avec `int(input(...))`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "3"
+     ],
+     "out": "3 minutes = 180 secondes"
+    },
+    {
+     "in": [
+      "10"
+     ],
+     "out": "10 minutes = 600 secondes"
+    }
+   ],
+   "verif": [
+    "`minutes = int(input(...))`",
+    "`secondes = minutes * 60`",
+    "`print` avec les deux variables"
+   ],
+   "modele": "minutes = int(input(\"Nombre de minutes ? \"))\nsecondes = minutes * 60\nprint(minutes, \"minutes =\", secondes, \"secondes\")"
+  },
+  {
+   "py": true,
+   "titre": "Des centimètres aux mètres",
+   "enonce": "Demande une taille en centimètres (entier). Affiche la taille en mètres (on divise par 100).\nSi l’utilisateur tape 165, à l’écran :\n    165 cm = 1.65 m",
+   "depart": "# Entrée : la taille en cm (int)\n\n# Traitement : divise par 100\n\n# Sortie : la phrase\n",
+   "entrees": [
+    "165"
+   ],
+   "require": [
+    {
+     "re": "int\\s*\\(\\s*input",
+     "msg": "La taille est un nombre : lis-la avec `int(input(...))`."
+    },
+    {
+     "re": "/\\s*100",
+     "msg": "Pour passer en mètres, divise par 100 : `cm / 100`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "165"
+     ],
+     "out": "165 cm = 1.65 m"
+    },
+    {
+     "in": [
+      "170"
+     ],
+     "out": "170 cm = 1.7 m"
+    }
+   ],
+   "verif": [
+    "`cm = int(input(...))`",
+    "`metres = cm / 100`",
+    "`print(cm, \"cm =\", metres, \"m\")`"
+   ],
+   "modele": "cm = int(input(\"Taille en cm ? \"))\nmetres = cm / 100\nprint(cm, \"cm =\", metres, \"m\")"
+  },
+  {
+   "titre": "La carte de membre",
+   "py": true,
+   "enonce": "Demande le prénom, puis l’âge (un nombre entier). Affiche « Bienvenue » avec le prénom, puis l’âge que la personne aura dans 5 ans.\nSi l’utilisateur tape Léa puis 14, à l’écran :\n    Bienvenue Léa !\n    Dans 5 ans, tu auras 19 ans.",
+   "depart": "# Entrée : le prénom, puis l’âge (int)\n\n# Traitement : calcule l’âge dans 5 ans\n\n# Sortie : les deux lignes\n",
+   "entrees": [
+    "Léa",
+    "14"
+   ],
+   "require": [
+    {
+     "re": "int\\s*\\(\\s*input",
+     "msg": "L’âge est un nombre : lis-le avec `int(input(...))`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "Léa",
+      "14"
+     ],
+     "out": "Bienvenue Léa !\nDans 5 ans, tu auras 19 ans."
+    },
+    {
+     "in": [
+      "Omar",
+      "15"
+     ],
+     "out": "Bienvenue Omar !\nDans 5 ans, tu auras 20 ans."
+    }
+   ],
+   "verif": [
+    "`prenom = input(...)` pour le prénom",
+    "`age = int(input(...))` pour l’âge",
+    "le calcul `age + 5`",
+    "deux `print` avec les variables"
+   ],
+   "modele": "prenom = input(\"Ton prénom ? \")\nage = int(input(\"Ton âge ? \"))\nprint(\"Bienvenue\", prenom, \"!\")\nprint(\"Dans 5 ans, tu auras\", age + 5, \"ans.\")"
+  },
+  {
+   "py": true,
+   "titre": "Le reçu du dîner",
+   "enonce": "Demande le prénom, puis le prix d’un repas (entier), puis le nombre de repas (entier). Calcule le total dans une variable, puis affiche les deux lignes.\nSi l’utilisateur tape Léa, 5 puis 3, à l’écran :\n    Merci Léa !\n    Total : 15 $",
+   "depart": "# Entrée : le prénom, le prix (int), le nombre de repas (int)\n\n# Traitement : calcule le total\n\n# Sortie : les deux lignes\n",
+   "entrees": [
+    "Léa",
+    "5",
+    "3"
+   ],
+   "require": [
+    {
+     "re": "total\\s*=",
+     "msg": "Calcule le total dans une variable : `total = prix * nombre`."
+    },
+    {
+     "re": "int\\s*\\(\\s*input",
+     "msg": "Le prix et le nombre de repas sont des nombres : lis-les avec `int(input(...))`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "Léa",
+      "5",
+      "3"
+     ],
+     "out": "Merci Léa !\nTotal : 15 $"
+    },
+    {
+     "in": [
+      "Omar",
+      "8",
+      "2"
+     ],
+     "out": "Merci Omar !\nTotal : 16 $"
+    }
+   ],
+   "verif": [
+    "`prenom = input(...)`",
+    "deux `int(input(...))` pour le prix et le nombre",
+    "`total = prix * nombre`",
+    "deux `print` avec les variables"
+   ],
+   "modele": "prenom = input(\"Ton prénom ? \")\nprix = int(input(\"Prix d’un repas ? \"))\nnombre = int(input(\"Nombre de repas ? \"))\ntotal = prix * nombre\nprint(\"Merci\", prenom, \"!\")\nprint(\"Total :\", total, \"$\")"
+  }
+ ]
+};
+</script>
+<script src="../algo/python.js"></script>
+<script src="../algo/lecon.js"></script>
+<script src="../corrige-questions.js"></script><script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;const c=window.TEJ2O?.corrige;if(c){openCorrige(c)}else if(new URLSearchParams(location.search).has("devoir")&&(window.TEJ2O?.teacher||window.TEJ2O?.homeworkOpen))go(stages.length)}catch(err){console.error("Accès TEJ2O",err);const box=document.createElement("aside");box.style="padding:18px;margin:16px;border:2px solid #d5a83b;background:#163a2e;color:#fff";box.textContent="Impossible de vérifier l’accès à cette leçon. Vérifie Internet et ouvre le site depuis son adresse HTTPS.";document.body.prepend(box)}</script><script src="../mes-documents.js"></script><script src="../telecharger.js"></script></body></html>

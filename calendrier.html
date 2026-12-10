@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Calendrier des évaluations</title>
+<style>
+/* Calendar of upcoming evaluations, shown in the side panel of the formative and the summative. */
+:root{--gold:#e8c77c;--muted:#b9cfc6;--line:#2c5c4a}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#0f2a22;color:#eaf5ef;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{margin:0 0 4px;font-size:20px;color:var(--gold)}
+p.sub{margin:0 0 14px;color:var(--muted);font-size:14px}
+.evals-l{display:grid;grid-template-columns:1fr;gap:10px}
+.eval{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;background:#0d2a21;border:1px solid #ffffff1a;border-left:5px solid var(--gold);border-radius:14px;padding:10px 12px}
+.eval.proche{border-left-color:#ff8a65;box-shadow:0 0 0 1px #ff8a6555}
+.eval-d{display:flex;flex-direction:column;align-items:center;justify-content:center;width:54px;height:54px;border-radius:12px;background:var(--gold);color:#0b2620;line-height:1}
+.eval-d b{font-size:24px}.eval-d span{font-size:12px;font-weight:700;margin-top:3px}
+.eval-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.eval-u{font-weight:800}.eval-n{color:var(--muted);font-size:15px}.eval-x{font-size:14px}.eval-q{font-size:13px;color:var(--muted)}
+.cal-vide{color:var(--muted);padding:14px 16px;border:1px dashed var(--line);border-radius:12px;margin:0}
+</style>
+</head>
+<body>
+<h1>📅 Calendrier des évaluations</h1>
+<p class="sub">Les dates de tes prochaines évaluations.</p>
+<div class="evals-l" id="liste"><p class="cal-vide">Chargement…</p></div>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+const db=createClient('https://dcnfxwtszqeqfaxlbfbl.supabase.co','sb_publishable_UTy7pKbk6xnw6mjRoy08GQ_5OuU1ymE');
+const z=document.getElementById('liste');
+const e2=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NU={1:'Unité 1 · Introduction à l’environnement informatique',2:'Unité 2 · La numération informatique',3:'Unité 3 · Les circuits, tables logiques et algèbre de Boole',4:'Unité 4 · Cybersécurité',5:'Unité 5 · Algorithmes et Python'};
+const mois=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+try{
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){z.innerHTML='<p class="cal-vide">Connecte-toi pour voir le calendrier.</p>'}
+ else{
+  const {data:me}=await db.rpc('tej2o_me');
+  const ids=(me?.classes||[]).map(c=>c.id),teacher=me?.role==='teacher';
+  // Same unit titles as the site, when the teacher renamed them.
+  let titres={};try{const {data}=await db.rpc('tej2o_layout_get');titres=(data&&data.unites)||{}}catch(e){/* default titles */}
+  const auj=new Date();auj.setHours(0,0,0,0);
+  let q=db.from('tej2o_calendrier').select('class_id,unite,type,titre,jour,note').gte('jour',auj.toISOString().slice(0,10)).order('jour').limit(40);
+  if(!teacher)q=q.in('class_id',ids.length?ids:['00000000-0000-0000-0000-000000000000']);
+  const {data:ev,error}=await q;if(error)throw error;
+  const vus=new Set(),l=(ev||[]).filter(e=>{const k=e.jour+'|'+e.unite+'|'+e.type+'|'+(e.titre||'');if(vus.has(k))return false;vus.add(k);return true});
+  const titreU=n=>titres[n]?`Unité ${n} · ${titres[n]}`:NU[n]||'Unité '+n;
+  z.innerHTML=l.length?l.map(e=>{
+   const d=new Date(e.jour+'T12:00'),n=Math.round((d-auj)/864e5-.5);
+   const quand=n<=0?'Aujourd’hui':n===1?'Demain':`Dans ${n} jours`;
+   return`<div class="eval ${n<=2?'proche':''}"><div class="eval-d"><b>${d.getDate()}</b><span>${mois[d.getMonth()]}</span></div><div class="eval-t"><span class="eval-u">${e2(titreU(e.unite))}</span><span class="eval-n">${e2(e.type)}${e.titre?' — '+e2(e.titre):''}</span>${e.note?`<span class="eval-x">${e2(e.note)}</span>`:''}<span class="eval-q">${d.toLocaleDateString('fr-CA',{weekday:'long'})} · <b>${quand}</b></span></div></div>`}).join('')
+   :'<p class="cal-vide">Aucune évaluation à venir pour le moment.</p>';
+ }
+}catch(err){z.innerHTML='<p class="cal-vide">Impossible de lire le calendrier : '+e2(err.message||err)+'</p>'}
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Leçon 9 — Python : if, elif et else</title>
+<link rel="stylesheet" href="../algo/lecon.css"></head><body data-activity="lesson15"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav><main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Leçon 9 — Python : if, elif et else</div></div><span class="pill">Unité 5</span></header><div class="intro"><div><h1>Prendre une décision</h1><div class="small">Une vidéo avec son résumé, des questions pour vérifier ta compréhension, puis un devoir : six questions, puis deux programmes du plus facile au plus difficile.</div></div><div class="small" id="stepLabel"></div></div><div class="tabs" id="tabs"></div><div class="progress"><div class="fill" id="fill"></div></div><section id="content" aria-live="polite"></section><div class="nav"><button id="prev">← Précédent</button><span class="hint" id="navHint"></span><button id="next">Suivant →</button></div><div class="footer">TEJ2O · Unité 5 · Algorithmes et Python</div></main>
+<script>
+const LECON = {
+ "num": 15,
+ "aff": 9,
+ "titre": "Python : if, elif et else",
+ "labels": [
+  "1 · Vidéo et résumé",
+  "2 · Questions",
+  "Devoir · 6 questions + 2 programmes"
+ ],
+ "stages": [
+  {
+   "type": "video",
+   "title": "Vidéo : if, elif et else",
+   "scenes": [
+    {
+     "titre": "Leçon 9 · Python",
+     "sous": "if, elif et else",
+     "dit": "Bienvenue ! Dans cette leçon, tu vas écrire en Python les conditions que tu as vues en pseudocode : if, elif et else."
+    },
+    {
+     "code": "print(5 > 3)\nprint(5 == 3)\nprint(5 != 3)",
+     "sortie": "True\nFalse\nTrue",
+     "dit": "Une **comparaison** donne True, vrai, ou False, faux. Pour tester l’égalité, on écrit **deux** signes égal. Et différent s’écrit point d’exclamation égal."
+    },
+    {
+     "code": "==   égal\n!=   différent\n<    plus petit\n>    plus grand\n<=   plus petit ou égal\n>=   plus grand ou égal",
+     "note": "`=` donne une valeur · `==` compare",
+     "dit": "Voici les six signes de comparaison. Attention : **un** signe égal donne une valeur à une variable ; **deux** signes égal comparent."
+    },
+    {
+     "titre": "if",
+     "sous": "Si la condition est vraie…",
+     "dit": "**if** veut dire **si**. Son bloc s’exécute seulement si la condition est vraie."
+    },
+    {
+     "code": "t = 35\nif t > 30:\n    print(\"Il fait chaud\")\nprint(\"Bonne journée\")",
+     "sortie": "Il fait chaud\nBonne journée",
+     "dit": "La ligne if se termine par **deux-points**, et le bloc est décalé de **4 espaces**. Ici, 35 est plus grand que 30 : on affiche les deux lignes."
+    },
+    {
+     "code": "t = 20\nif t > 30:\n    print(\"Il fait chaud\")\nprint(\"Bonne journée\")",
+     "sortie": "Bonne journée",
+     "dit": "Avec 20, la condition est fausse : le bloc est sauté. La dernière ligne, revenue tout à gauche, s’exécute toujours."
+    },
+    {
+     "code": "t = 35\nif t > 30\n    print(\"Il fait chaud\")",
+     "sortie": "",
+     "erreur": "SyntaxError : expected ':'",
+     "dit": "Si on oublie les deux-points, Python affiche une erreur de syntaxe."
+    },
+    {
+     "titre": "else",
+     "sous": "Sinon…",
+     "dit": "**else** veut dire **sinon** : son bloc s’exécute quand la condition du if est fausse."
+    },
+    {
+     "code": "n = 7\nif n % 2 == 0:\n    print(\"pair\")\nelse:\n    print(\"impair\")",
+     "sortie": "impair",
+     "note": "`else:` → pas de condition",
+     "dit": "else est **aligné avec if**, et il n’a **pas de condition** : il prend tous les autres cas. Le reste de 7 divisé par 2 est 1, pas 0 : on passe dans else."
+    },
+    {
+     "titre": "elif",
+     "sous": "Sinon si…",
+     "dit": "**elif** veut dire **sinon si** : il ajoute un autre cas, avec sa propre condition."
+    },
+    {
+     "code": "note = 85\nif note >= 80:\n    print(\"A\")\nelif note >= 70:\n    print(\"B\")\nelse:\n    print(\"C\")",
+     "sortie": "A",
+     "dit": "Python teste les conditions **de haut en bas**, et exécute **seulement le premier bloc vrai**. 85 est plus grand ou égal à 80 : on affiche A, et on ignore le reste, même si 85 est aussi plus grand que 70."
+    },
+    {
+     "code": "note = 85\nif note >= 70:\n    print(\"B\")\nelif note >= 80:\n    print(\"A\")",
+     "sortie": "B",
+     "note": "✗ Place les conditions de la **plus précise** à la **plus large**",
+     "dit": "L’ordre compte ! Ici, la condition la plus large est en premier : 85 affiche B, et le cas A n’est jamais atteint."
+    },
+    {
+     "titre": "À retenir",
+     "sous": "if · elif · else · deux-points · 4 espaces",
+     "dit": "À retenir : une comparaison s’écrit avec deux signes égal. if, elif et else se terminent par deux-points, avec un bloc décalé de 4 espaces. Et un seul bloc s’exécute : le premier vrai. Lis le résumé, puis réponds aux questions !"
+    }
+   ],
+   "resume": {
+    "points": [
+     "Comparaisons : `==` `!=` `<` `>` `<=` `>=`. Elles donnent `True` ou `False`. `=` donne une valeur, `==` compare.",
+     "`if condition:` puis un bloc décalé de **4 espaces** ; il s’exécute seulement si la condition est vraie.",
+     "`else:` (sans condition, aligné avec if) prend tous les autres cas.",
+     "`elif condition:` ajoute un cas. Python exécute **le premier bloc vrai**, puis ignore les autres.",
+     "Avec elif, place les conditions de la **plus précise** à la **plus large**."
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "title": "Questions sur la vidéo",
+   "questions": [
+    {
+     "code": "x = 4\nprint(x == 4)\nprint(x != 4)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "True puis False",
+      "False puis True",
+      "4 puis 4",
+      "Une erreur"
+     ],
+     "correct": 0,
+     "why": "x == 4 est vrai (True). x != 4 demande si x est différent de 4 : c’est faux (False)."
+    },
+    {
+     "code": "vitesse = 45\nif vitesse > 50:\n    print(\"Ralentis\")\nprint(\"Bonne route\")",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "Ralentis",
+      "Ralentis puis Bonne route",
+      "Bonne route",
+      "Rien"
+     ],
+     "correct": 2,
+     "why": "45 > 50 est faux : le bloc décalé est sauté. « Bonne route » est tout à gauche, après le bloc : il s’exécute toujours."
+    },
+    {
+     "consigne": "Quelle ligne est correcte en Python ?",
+     "opts": [
+      "if note = 50:",
+      "if note >= 50",
+      "if note >= 50:",
+      "if (note >= 50) then:"
+     ],
+     "correct": 2,
+     "why": "Il faut un signe de comparaison (== ou >=, pas un seul =) et les deux-points à la fin. Python n’utilise pas « then »."
+    },
+    {
+     "code": "age = 70\nif age < 12:\n    print(\"enfant\")\nelif age >= 65:\n    print(\"aîné\")\nelse:\n    print(\"régulier\")",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "enfant",
+      "aîné",
+      "régulier",
+      "aîné puis régulier"
+     ],
+     "correct": 1,
+     "why": "70 < 12 est faux ; 70 >= 65 est vrai : on affiche « aîné » et on ignore le else. Un seul bloc s’exécute."
+    },
+    {
+     "code": "n = 9\nif n % 2 == 0:\n    print(\"pair\")\nelse:\n    print(\"impair\")",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "pair",
+      "impair",
+      "1",
+      "Une erreur, car else n’a pas de condition"
+     ],
+     "correct": 1,
+     "why": "9 % 2 donne le reste de 9 ÷ 2, soit 1. 1 == 0 est faux : on passe dans else. else n’a jamais de condition."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  [
+   "Qu’affiche print(7 != 7) ?",
+   [
+    "True",
+    "False",
+    "7",
+    "Une erreur"
+   ],
+   1,
+   "!= veut dire « différent ». 7 n’est pas différent de 7 : c’est faux."
+  ],
+  [
+   "Ce programme donne une erreur. Pourquoi ?",
+   [
+    "Il manque les deux-points à la fin de la ligne if",
+    "age doit être entre guillemets",
+    "print doit être en majuscules",
+    "Il faut un espace dans >="
+   ],
+   0,
+   "Une ligne if doit se terminer par deux-points.",
+   "age = 15\nif age >= 16\n    print(\"Permis possible\")"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "A",
+    "B",
+    "C",
+    "A puis B"
+   ],
+   1,
+   "50 > 50 est faux ; elif note == 50 est vrai : on affiche B. Un seul bloc est exécuté.",
+   "note = 50\nif note > 50:\n    print(\"A\")\nelif note == 50:\n    print(\"B\")\nelse:\n    print(\"C\")"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "froid",
+    "doux",
+    "chaud",
+    "doux puis chaud"
+   ],
+   1,
+   "18 < 10 est faux ; 18 < 25 est vrai : on affiche doux et on s’arrête.",
+   "t = 18\nif t < 10:\n    print(\"froid\")\nelif t < 25:\n    print(\"doux\")\nelse:\n    print(\"chaud\")"
+  ],
+  [
+   "Pourquoi ce programme affiche-t-il B pour une note de 95 ?",
+   [
+    "Les conditions sont dans le mauvais ordre",
+    "Il manque un else",
+    "95 n’est pas un entier",
+    "elif ne marche pas avec >="
+   ],
+   0,
+   "95 >= 70 est vrai en premier : Python affiche B et ignore la suite. Il faut tester >= 90 d’abord.",
+   "if note >= 70:\n    print(\"B\")\nelif note >= 90:\n    print(\"A\")"
+  ],
+  [
+   "Combien de blocs peuvent s’exécuter dans un if / elif / else ?",
+   [
+    "Aucun ou un seul",
+    "Toujours tous",
+    "Exactement deux",
+    "Autant que de conditions vraies"
+   ],
+   0,
+   "Python exécute le premier bloc dont la condition est vraie, puis saute les autres. Sans else, il peut n’y en avoir aucun."
+  ]
+ ],
+ "ecrire": [
+  {
+   "titre": "Le mot secret",
+   "py": true,
+   "enonce": "Le programme lit un mot. Si le mot est exactement python, il affiche « Accès autorisé », sinon « Accès refusé ».\nExemples : python → Accès autorisé ; chat → Accès refusé",
+   "depart": "# Entrée : le mot\n\n# Traitement : compare le mot avec \"python\"\n\n# Sortie : le message\n",
+   "entrees": [
+    "python"
+   ],
+   "tests": [
+    {
+     "in": [
+      "python"
+     ],
+     "out": "Accès autorisé"
+    },
+    {
+     "in": [
+      "chat"
+     ],
+     "out": "Accès refusé"
+    },
+    {
+     "in": [
+      "Python"
+     ],
+     "out": "Accès refusé"
+    }
+   ],
+   "verif": [
+    "`mot = input(...)` (pas de int : c’est du texte)",
+    "la comparaison `mot == \"python\"` avec deux signes égal",
+    "`else` pour « Accès refusé »"
+   ],
+   "modele": "mot = input(\"Mot secret ? \")\nif mot == \"python\":\n    print(\"Accès autorisé\")\nelse:\n    print(\"Accès refusé\")"
+  },
+  {
+   "titre": "Le contrôle de vitesse",
+   "py": true,
+   "enonce": "Le programme lit une vitesse (entier). Il affiche « Amende » si elle est plus grande que 100, « Avertissement » si elle est plus grande que 90 (mais pas plus que 100), sinon « Correct ».\nExemples : 120 → Amende ; 95 → Avertissement ; 80 → Correct",
+   "depart": "# Entrée : la vitesse (int)\n\n# Traitement : if, elif et else\n\n# Sortie : un seul message\n",
+   "entrees": [
+    "95"
+   ],
+   "require": [
+    {
+     "re": "^\\s*elif\\b",
+     "msg": "Utilise `if`, puis `elif`, puis `else`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "120"
+     ],
+     "out": "Amende"
+    },
+    {
+     "in": [
+      "95"
+     ],
+     "out": "Avertissement"
+    },
+    {
+     "in": [
+      "90"
+     ],
+     "out": "Correct"
+    },
+    {
+     "in": [
+      "50"
+     ],
+     "out": "Correct"
+    }
+   ],
+   "verif": [
+    "`vitesse = int(input(...))`",
+    "on teste d’abord `> 100`, puis `> 90` avec `elif`",
+    "`else` pour « Correct »",
+    "les deux-points et les blocs décalés de 4 espaces"
+   ],
+   "modele": "vitesse = int(input(\"Vitesse ? \"))\nif vitesse > 100:\n    print(\"Amende\")\nelif vitesse > 90:\n    print(\"Avertissement\")\nelse:\n    print(\"Correct\")"
+  }
+ ]
+};
+</script>
+<script src="../algo/python.js"></script>
+<script src="../algo/lecon.js"></script>
+<script src="../corrige-questions.js"></script><script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;const c=window.TEJ2O?.corrige;if(c){openCorrige(c)}else if(new URLSearchParams(location.search).has("devoir")&&(window.TEJ2O?.teacher||window.TEJ2O?.homeworkOpen))go(stages.length)}catch(err){console.error("Accès TEJ2O",err);const box=document.createElement("aside");box.style="padding:18px;margin:16px;border:2px solid #d5a83b;background:#163a2e;color:#fff";box.textContent="Impossible de vérifier l’accès à cette leçon. Vérifie Internet et ouvre le site depuis son adresse HTTPS.";document.body.prepend(box)}</script><script src="../mes-documents.js"></script><script src="../telecharger.js"></script></body></html>

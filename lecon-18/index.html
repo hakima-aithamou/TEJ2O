@@ -1,0 +1,321 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Leçon 12 — Python : les fonctions</title>
+<link rel="stylesheet" href="../algo/lecon.css"></head><body data-activity="lesson18"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav><main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Leçon 12 — Python : les fonctions</div></div><span class="pill">Unité 5</span></header><div class="intro"><div><h1>Créer ses propres outils</h1><div class="small">Une vidéo avec son résumé, des questions pour vérifier ta compréhension, puis un devoir : six questions, puis deux programmes du plus facile au plus difficile.</div></div><div class="small" id="stepLabel"></div></div><div class="tabs" id="tabs"></div><div class="progress"><div class="fill" id="fill"></div></div><section id="content" aria-live="polite"></section><div class="nav"><button id="prev">← Précédent</button><span class="hint" id="navHint"></span><button id="next">Suivant →</button></div><div class="footer">TEJ2O · Unité 5 · Algorithmes et Python</div></main>
+<script>
+const LECON = {
+ "num": 18,
+ "aff": 12,
+ "titre": "Python : les fonctions",
+ "labels": [
+  "1 · Vidéo et résumé",
+  "2 · Questions",
+  "Devoir · 6 questions + 2 programmes"
+ ],
+ "stages": [
+  {
+   "type": "video",
+   "title": "Vidéo : les fonctions",
+   "scenes": [
+    {
+     "titre": "Leçon 12 · Python",
+     "sous": "Créer ses propres fonctions",
+     "dit": "Bienvenue ! Dans cette dernière leçon, tu vas créer tes propres fonctions en Python."
+    },
+    {
+     "code": "print  input  int  float  len  range",
+     "dit": "Tu connais déjà plusieurs fonctions toutes prêtes. Avec **def**, tu peux créer **ta propre** fonction : un bloc d’instructions avec un nom, que tu peux réutiliser."
+    },
+    {
+     "code": "def saluer():\n    print(\"Bonjour !\")",
+     "sortie": "",
+     "note": "`def` crée la fonction",
+     "dit": "On écrit def, le nom de la fonction, des parenthèses et deux-points. Le bloc est décalé de 4 espaces. Mais attention : **définir** une fonction ne l’exécute pas. Ici, rien ne s’affiche !"
+    },
+    {
+     "code": "def saluer():\n    print(\"Bonjour !\")\n    print(\"Bienvenue en TEJ2O\")\n\nsaluer()\nsaluer()",
+     "sortie": "Bonjour !\nBienvenue en TEJ2O\nBonjour !\nBienvenue en TEJ2O",
+     "note": "`saluer()` l’exécute",
+     "dit": "Pour l’exécuter, on l’**appelle** : son nom suivi de parenthèses. Chaque appel exécute tout le bloc. On définit toujours la fonction **avant** de l’appeler."
+    },
+    {
+     "titre": "Les paramètres",
+     "sous": "Donner une information à la fonction",
+     "dit": "Une fonction peut recevoir des informations : ce sont les **paramètres**."
+    },
+    {
+     "code": "def saluer(prenom):\n    print(\"Bonjour\", prenom)\n\nsaluer(\"Maya\")\nsaluer(\"Léo\")",
+     "sortie": "Bonjour Maya\nBonjour Léo",
+     "dit": "Le paramètre prenom est placé entre les parenthèses de def. À chaque appel, il reçoit la valeur donnée : Maya, puis Léo."
+    },
+    {
+     "code": "def aire(longueur, largeur):\n    print(longueur * largeur)\n\naire(5, 4)\naire(3, 7)",
+     "sortie": "20\n21",
+     "dit": "Plusieurs paramètres se séparent par des virgules, **dans le même ordre** à la définition et à l’appel : 5 va dans longueur, 4 dans largeur."
+    },
+    {
+     "titre": "return",
+     "sous": "Renvoyer un résultat",
+     "dit": "Une fonction peut aussi **renvoyer** un résultat au programme, avec **return**."
+    },
+    {
+     "code": "def double(n):\n    return n * 2\n\nx = double(5)\nprint(x + 1)",
+     "sortie": "11",
+     "dit": "double de 5 renvoie 10. Le programme peut le ranger dans une variable et continuer à calculer : 10 plus 1, 11."
+    },
+    {
+     "code": "print  → montre une valeur à l’écran\nreturn → donne la valeur au programme",
+     "dit": "La différence est importante. **print** montre seulement la valeur à l’écran. **return** la donne au programme, pour qu’il s’en serve. Et dès que Python rencontre return, la fonction **s’arrête**."
+    },
+    {
+     "code": "def parite(n):\n    if n % 2 == 0:\n        return \"pair\"\n    else:\n        return \"impair\"\n\nprint(parite(8))\nprint(parite(3))",
+     "sortie": "pair\nimpair",
+     "note": "4 espaces · puis 8 espaces",
+     "dit": "Une fonction peut décider, avec un if et un return dans chaque cas. Attention aux deux niveaux de décalage : 4 espaces dans la fonction, 8 dans le if."
+    },
+    {
+     "titre": "À retenir",
+     "sous": "def · appel · paramètres · return",
+     "dit": "À retenir : def crée une fonction, et son nom suivi de parenthèses l’exécute. Les paramètres reçoivent les valeurs dans l’ordre. Et return renvoie un résultat au programme. Lis le résumé, puis réponds aux questions !"
+    }
+   ],
+   "resume": {
+    "points": [
+     "`def nom():` **crée** une fonction ; `nom()` l’**appelle** (l’exécute). On la définit **avant** de l’appeler.",
+     "Un **paramètre** reçoit une valeur à chaque appel : `def saluer(prenom):` puis `saluer(\"Maya\")`.",
+     "Plusieurs paramètres : séparés par des virgules, dans le **même ordre** à la définition et à l’appel.",
+     "`return` **renvoie** une valeur au programme et **arrête** la fonction ; `print` la montre seulement à l’écran.",
+     "Une fonction peut contenir un `if` avec un `return` dans chaque cas (4 espaces, puis 8)."
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "title": "Questions sur la vidéo",
+   "questions": [
+    {
+     "code": "def bip():\n    print(\"Bip\")",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "Bip",
+      "bip",
+      "Rien",
+      "Une erreur"
+     ],
+     "correct": 2,
+     "why": "La fonction est définie, mais jamais appelée. Il faudrait ajouter bip() pour afficher Bip."
+    },
+    {
+     "code": "def bip():\n    print(\"Bip\")\n\nbip()\nbip()\nbip()",
+     "consigne": "Combien de fois « Bip » est-il affiché ?",
+     "opts": [
+      "0",
+      "1",
+      "3",
+      "4"
+     ],
+     "correct": 2,
+     "why": "Chaque appel bip() exécute le bloc : 3 appels, 3 fois Bip."
+    },
+    {
+     "code": "def soustraire(a, b):\n    print(a - b)\n\nsoustraire(10, 4)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "6",
+      "-6",
+      "14",
+      "a - b"
+     ],
+     "correct": 0,
+     "why": "Les valeurs vont dans les paramètres dans l’ordre : a = 10 et b = 4, donc 10 − 4 = 6."
+    },
+    {
+     "code": "def triple(n):\n    return n * 3\n\nprint(triple(4) + 1)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "12",
+      "13",
+      "15",
+      "triple(4) + 1"
+     ],
+     "correct": 1,
+     "why": "triple(4) renvoie 12, puis le programme calcule 12 + 1 = 13."
+    },
+    {
+     "consigne": "Quelle est la différence entre print et return dans une fonction ?",
+     "opts": [
+      "Aucune : les deux affichent la valeur",
+      "print montre la valeur à l’écran ; return la donne au programme pour qu’il s’en serve",
+      "return affiche la valeur deux fois",
+      "print arrête la fonction ; return la continue"
+     ],
+     "correct": 1,
+     "why": "print affiche seulement. return renvoie la valeur au programme (qu’on peut ranger dans une variable) et arrête la fonction."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "Allô",
+    "Allô deux fois",
+    "Rien",
+    "Une erreur"
+   ],
+   2,
+   "La fonction est définie mais jamais appelée : rien ne s’affiche.",
+   "def message():\n    print(\"Allô\")"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "7",
+    "12",
+    "34",
+    "Une erreur"
+   ],
+   1,
+   "a reçoit 3 et b reçoit 4 : 3 × 4 = 12.",
+   "def produit(a, b):\n    return a * b\n\nprint(produit(3, 4))"
+  ],
+  [
+   "Quelle est la différence entre print et return dans une fonction ?",
+   [
+    "Aucune",
+    "print affiche à l’écran ; return renvoie la valeur au programme",
+    "return affiche en couleur",
+    "print arrête la fonction"
+   ],
+   1,
+   "return donne la valeur au programme, qui peut la ranger dans une variable ou la réutiliser."
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "10",
+    "11",
+    "5",
+    "6"
+   ],
+   1,
+   "plus(5) renvoie 5 + 5 = 10, rangé dans x. Puis on affiche x + 1 = 11.",
+   "def plus(n):\n    return n + 5\n\nx = plus(5)\nprint(x + 1)"
+  ],
+  [
+   "Pourquoi ce programme donne-t-il une erreur ?",
+   [
+    "Le corps de la fonction n’est pas décalé",
+    "Il manque return",
+    "Le nom est trop court",
+    "Il faut des guillemets autour de dire"
+   ],
+   0,
+   "Après def …:, le corps doit être décalé de 4 espaces (IndentationError).",
+   "def dire():\nprint(\"Salut\")\n\ndire()"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "petit",
+    "grand",
+    "petit puis grand",
+    "Rien"
+   ],
+   1,
+   "15 < 10 est faux : on passe au else et la fonction renvoie \"grand\".",
+   "def taille(n):\n    if n < 10:\n        return \"petit\"\n    else:\n        return \"grand\"\n\nprint(taille(15))"
+  ]
+ ],
+ "ecrire": [
+  {
+   "titre": "Une fonction de bienvenue",
+   "py": true,
+   "enonce": "Définis la fonction `bienvenue(prenom)` qui affiche « Bienvenue » avec le prénom. Le programme lit ensuite un prénom et appelle la fonction.\nSi l’utilisateur tape Léa, à l’écran :\n    Bienvenue Léa !",
+   "depart": "# Définis la fonction bienvenue(prenom)\n\n# Lis le prénom\n\n# Appelle la fonction\n",
+   "entrees": [
+    "Léa"
+   ],
+   "require": [
+    {
+     "re": "^def\\s+bienvenue\\s*\\(",
+     "msg": "Définis la fonction avec `def bienvenue(prenom):`."
+    },
+    {
+     "re": "^(?!def)[^#\\n]*bienvenue\\s*\\(",
+     "msg": "N’oublie pas d’appeler la fonction : `bienvenue(…)`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "Léa"
+     ],
+     "out": "Bienvenue Léa !"
+    },
+    {
+     "in": [
+      "Sam"
+     ],
+     "out": "Bienvenue Sam !"
+    }
+   ],
+   "verif": [
+    "`def bienvenue(prenom):` avec les deux-points",
+    "le `print` décalé de 4 espaces, dans la fonction",
+    "la fonction définie AVANT d’être appelée",
+    "l’appel `bienvenue(nom)` avec le prénom lu"
+   ],
+   "modele": "def bienvenue(prenom):\n    print(\"Bienvenue\", prenom, \"!\")\n\nnom = input(\"Ton prénom ? \")\nbienvenue(nom)"
+  },
+  {
+   "titre": "La moyenne de trois notes",
+   "py": true,
+   "enonce": "Définis la fonction `moyenne(a, b, c)` qui RENVOIE (return) la moyenne des trois notes, arrondie avec round(). Le programme lit trois notes (entiers) et affiche la moyenne.\nSi l’utilisateur tape 70, 80 puis 95, à l’écran :\n    Moyenne : 82",
+   "depart": "# Définis la fonction moyenne(a, b, c) avec return\n\n# Lis les trois notes (int)\n\n# Affiche la moyenne\n",
+   "entrees": [
+    "70",
+    "80",
+    "95"
+   ],
+   "require": [
+    {
+     "re": "^def\\s+moyenne\\s*\\(",
+     "msg": "Définis la fonction avec `def moyenne(a, b, c):`."
+    },
+    {
+     "re": "^\\s+return\\b",
+     "msg": "La fonction doit renvoyer le résultat avec `return`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "70",
+      "80",
+      "95"
+     ],
+     "out": "Moyenne : 82"
+    },
+    {
+     "in": [
+      "60",
+      "75",
+      "90"
+     ],
+     "out": "Moyenne : 75"
+    }
+   ],
+   "verif": [
+    "`def moyenne(a, b, c):`",
+    "`return round((a + b + c) / 3)` (parenthèses autour de la somme)",
+    "trois `int(input(...))`",
+    "`print(\"Moyenne :\", moyenne(n1, n2, n3))`"
+   ],
+   "modele": "def moyenne(a, b, c):\n    return round((a + b + c) / 3)\n\nn1 = int(input(\"Note 1 ? \"))\nn2 = int(input(\"Note 2 ? \"))\nn3 = int(input(\"Note 3 ? \"))\nprint(\"Moyenne :\", moyenne(n1, n2, n3))"
+  }
+ ]
+};
+</script>
+<script src="../algo/python.js"></script>
+<script src="../algo/lecon.js"></script>
+<script src="../corrige-questions.js"></script><script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;const c=window.TEJ2O?.corrige;if(c){openCorrige(c)}else if(new URLSearchParams(location.search).has("devoir")&&(window.TEJ2O?.teacher||window.TEJ2O?.homeworkOpen))go(stages.length)}catch(err){console.error("Accès TEJ2O",err);const box=document.createElement("aside");box.style="padding:18px;margin:16px;border:2px solid #d5a83b;background:#163a2e;color:#fff";box.textContent="Impossible de vérifier l’accès à cette leçon. Vérifie Internet et ouvre le site depuis son adresse HTTPS.";document.body.prepend(box)}</script><script src="../mes-documents.js"></script><script src="../telecharger.js"></script></body></html>

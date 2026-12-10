@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Aide-mémoire de l’enseignante</title>
+<style>
+/* Teacher reminder: short how-to cards, a search box and a printable layout. */
+:root{--fond:#0f2b22;--carte:#163a2e;--ligne:#2f5b4c;--or:#e8c77c;--txt:#eef7f2;--pale:#a9c9bc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,sans-serif;background:var(--fond);color:var(--txt)}
+.page{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 50px}
+h1{margin:0;font-size:clamp(28px,3.4vw,40px)}h1 span{color:var(--or)}
+.sous{color:var(--pale);margin:6px 0 18px}
+.barre{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.barre input{flex:1;min-width:240px;font:inherit;padding:10px 14px;border-radius:10px;border:1px solid var(--ligne);background:#0b231b;color:var(--txt)}
+.barre a,.barre button{font:inherit;font-weight:700;padding:10px 14px;border-radius:10px;border:1px solid var(--ligne);background:#1d4a3b;color:var(--txt);text-decoration:none;cursor:pointer}
+.sommaire{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.sommaire a{font-size:14px;text-decoration:none;color:var(--or);border:1px solid var(--ligne);border-radius:20px;padding:4px 11px}
+section{background:var(--carte);border:1px solid var(--ligne);border-radius:16px;padding:16px 20px;margin:0 0 14px}
+section h2{margin:0 0 8px;font-size:21px}
+h3{margin:14px 0 4px;font-size:16px;color:var(--or)}
+ol,ul{margin:4px 0 8px;padding-left:22px}li{margin:3px 0}
+b.bt{background:#0b231b;border:1px solid var(--ligne);border-radius:6px;padding:0 6px;font-weight:700;white-space:nowrap}
+.astuce{background:#214738;border-left:4px solid var(--or);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:15px}
+.cache{display:none}
+@media print{body{background:#fff;color:#000}.barre,.sommaire{display:none}section{background:#fff;border:1px solid #bbb;break-inside:avoid}h3{color:#000}b.bt{background:#eee;border-color:#bbb}.astuce{background:#f3f3f3}}
+</style>
+</head>
+<body>
+<main class="page">
+ <h1>Aide-mémoire <span>TEJ2O</span></h1>
+ <p class="sous">Comment faire chaque tâche de l’espace enseignant et du site, étape par étape.</p>
+ <div class="barre"><input id="cherche" type="search" placeholder="Chercher : élève, publier, calendrier, vidéo…" aria-label="Chercher dans l’aide-mémoire"><a href="index.html">← Espace enseignant</a><button type="button" onclick="print()">🖨️ Imprimer</button></div>
+ <nav class="sommaire" id="sommaire"></nav>
+
+ <section id="classes"><h2>🏫 Les classes</h2>
+  <h3>Créer une classe</h3><ol><li>Menu <b class="bt">🏫 Gérer les classes</b> → <b class="bt">➕ Créer une classe</b>.</li><li>Écris le nom (ex. TEJ2O-01), puis valide.</li></ol>
+  <h3>Renommer ou supprimer une classe</h3><ol><li>Choisis la classe dans les onglets en haut.</li><li><b class="bt">🏫 Gérer les classes</b> → <b class="bt">✏️ Modifier le nom</b> ou <b class="bt">🗑️ Supprimer la classe</b>.</li></ol>
+  <h3>Cacher une classe dans TEJ2O</h3><p>Les classes sont partagées avec Assiduité et Habiletés. <b class="bt">👁️ Classes affichées dans TEJ2O</b> permet de cacher celles qui n’ont pas ce cours, sans les supprimer.</p>
+ </section>
+
+ <section id="eleves"><h2>👥 Les élèves</h2>
+  <h3>Ajouter un élève</h3><ol><li>Choisis la classe.</li><li><b class="bt">🏫 Gérer les classes</b> → <b class="bt">👤 Ajouter un élève</b> : prénom et nom.</li><li>Un mot de passe est créé. Il est affiché <b>en or</b> tant que l’élève ne l’a pas récupéré : donne-le-lui.</li></ol>
+  <h3>Ajouter une liste d’élèves</h3><ol><li><b class="bt">📋 Ajouter une liste d’élèves</b>.</li><li>Colle la liste, un élève par ligne (prénom nom).</li></ol>
+  <h3>Reprendre des élèves d’une autre classe</h3><p><b class="bt">🔁 Ajouter des élèves de mes autres classes</b>, puis coche les élèves.</p>
+  <h3>Modifier ou retirer un élève</h3><p><b class="bt">✏️ Modifier un élève</b> (nom, nouveau mot de passe) ou <b class="bt">➖ Retirer un élève de la classe</b>.</p>
+  <h3>Voir la liste</h3><p>Bouton <b class="bt">👥 Élèves</b> : la liste de la classe avec les mots de passe à donner.</p>
+ </section>
+
+ <section id="publier"><h2>📣 Publier une leçon, un devoir, un corrigé</h2>
+  <ol><li>Bouton <b class="bt">📣 Publications</b>, puis choisis la classe et l’onglet de l’unité.</li><li>Coche la case de l’activité : c’est enregistré tout de suite.</li><li>Pour une ouverture plus tard, choisis une <b>date et une heure d’ouverture</b> : l’activité s’ouvre toute seule à ce moment.</li><li>Décoche pour cacher de nouveau l’activité.</li></ol>
+  <div class="astuce">Publie le <b>corrigé</b> d’un devoir quand les élèves l’ont envoyé : ils le voient dans <b>Mon compte → 📝 Voir le corrigé</b>.</div>
+  <h3>Imprimer toute une unité</h3><p>Dans Publications, <b class="bt">🖨 Imprimer d’un coup</b> : les leçons, les devoirs ou les corrigés de l’unité en un seul document.</p>
+  <h3>Défi final (unité 4)</h3><p>Il s’ouvre seulement pour les élèves cochés dans <b class="bt">👥 Élèves</b>.</p>
+ </section>
+
+ <section id="organiser"><h2>✏️ Déplacer les unités et les leçons, changer les titres</h2>
+  <ol><li>Connectée, ouvre l’accueil du site (<b class="bt">Voir le site</b>).</li><li>En bas à droite, clique sur <b class="bt">✏️ Organiser</b>.</li><li><b>Unités</b> : glisse une carte à la place d’une autre, ou utilise ◀ ▶. La <b>première unité</b> devient « ⭐ Unité en cours » en haut de l’accueil.</li><li><b>Leçons</b> : clique sur <b class="bt">✓ Terminer</b>, ouvre l’unité (menu Unités), clique de nouveau sur <b class="bt">✏️ Organiser</b> et déplace les cartes. Chaque leçon garde son devoir ; les numéros se mettent à jour.</li><li><b>Titres</b> : clique sur un titre souligné en pointillé, écris, puis Entrée.</li><li>Tout s’enregistre seul (« ✓ Enregistré »). <b class="bt">Revenir à l’ordre d’origine</b> annule tout.</li></ol>
+  <div class="astuce">L’ordre et les titres sont les mêmes pour toutes tes classes.</div>
+ </section>
+
+ <section id="video"><h2>🎬 Remplacer la vidéo ou le résumé d’une leçon</h2>
+  <ol><li>Ouvre la leçon sur le site (connectée).</li><li>Au-dessus de la vidéo : <b class="bt">✏️ Modifier la vidéo et le résumé</b> (visible seulement par toi).</li><li>Vidéo : <b>vidéo du site</b>, <b>lien YouTube</b> (colle le lien) ou <b>fichier vidéo</b> mp4 de 50 Mo au plus.</li><li>Résumé : un point par ligne ; <code>**mot**</code> = gras, <code>`code`</code> = police de code.</li><li><b class="bt">Enregistrer</b> : les élèves voient ta version. <b class="bt">Revenir à l’original</b> annule.</li></ol>
+  <div class="astuce">Pour une vidéo longue, mets-la sur YouTube en « non répertoriée » et colle le lien.</div>
+ </section>
+
+ <section id="calendrier"><h2>📅 Le calendrier des évaluations</h2>
+  <ol><li>Bouton <b class="bt">📅 Calendrier</b>, puis choisis la classe.</li><li>Choisis l’<b>unité</b>, le <b>type</b> d’évaluation, la <b>date</b>, et si tu veux un titre et une note (« Apporte ton portable chargé »).</li><li>Coche <b>Ajouter aussi à toutes mes autres classes</b> si la date est la même partout.</li><li><b class="bt">➕ Ajouter la date</b>.</li></ol>
+  <p>Les élèves voient les prochaines évaluations en haut de l’accueil : la date, le nom de l’unité et « Dans N jours ». Une date passée disparaît de leur accueil. 🗑️ supprime une date.</p>
+ </section>
+
+ <section id="resultats"><h2>📊 Les résultats et les devoirs</h2>
+  <ul><li><b class="bt">📊 Résultats</b> : le tableau des devoirs de la classe, la moyenne et les devoirs non remis.</li><li><b>Poids</b> d’un devoir : change la valeur sous son nom (1 par défaut).</li><li><b>Refaire un devoir</b> : bouton ↺ dans la case de l’élève (clique deux fois pour confirmer).</li><li>Exporter dans Excel : <b class="bt">📊 Résultats de toute la classe</b>, <b class="bt">📑 Un onglet par élève</b> ou <b class="bt">👤 Résultats d’un élève</b>.</li></ul>
+  <h3>Devoirs sur papier</h3><p><b class="bt">📄 Devoirs papier</b> : coche 📄 pour les élèves qui font le devoir sur papier (ou « tous »), puis écris leur note.</p>
+ </section>
+
+ <section id="evaluations"><h2>📋 Formative, révision, sommative</h2>
+  <ul><li><b>Formative</b> : publiée dans Publications ; aucune note n’est montrée à l’élève, seulement la correction et son autoévaluation.</li><li><b>Révision</b> : publie la révision, puis son corrigé quand tu veux.</li><li><b>Sommative</b> : dans Publications (unité 5) → <b class="bt">📋 Évaluation sommative</b> : l’ouvrir, suivre les élèves en direct, débloquer un élève, corriger, et la reprise.</li></ul>
+ </section>
+
+ <section id="alerte"><h2>🔔 Envoyer un message aux élèves</h2>
+  <p>Bouton <b class="bt">🔔 Alerte</b> : écris le message ; il s’affiche aux élèves de la classe à leur prochaine visite du site.</p>
+ </section>
+
+ <section id="compte-eleve"><h2>🎒 Ce que voit l’élève dans son compte</h2>
+  <ul><li><b>📝 Mes devoirs</b>, par unité : faits ✔ ou à faire ✘, la note, et le lien vers le corrigé quand il est publié.</li><li><b>📚 Mes documents</b> : chaque document qu’il télécharge (leçon, devoir et son corrigé, formative, révision) y est gardé, rangé dans le dossier du cours puis de l’unité. Un document téléchargé de nouveau remplace l’ancienne copie.</li></ul>
+ </section>
+
+ <section id="github"><h2>🌐 Mettre le site à jour sur GitHub</h2>
+  <ol><li>Ouvre le zip reçu et lis <b>LISEZ-D-ABORD</b> (ordre d’envoi, moins de 100 fichiers par envoi).</li><li>Sur GitHub : <b class="bt">Add file</b> → <b class="bt">Upload files</b>, glisse les fichiers en gardant les dossiers, puis <b class="bt">Commit changes</b>.</li><li>Attends une ou deux minutes, puis recharge le site avec <b>Ctrl + F5</b>.</li></ol>
+ </section>
+</main>
+<script>
+{
+// Table of contents and search (hides the cards that do not contain the words).
+const secs = [...document.querySelectorAll('main section')];
+document.getElementById('sommaire').innerHTML = secs.map(s => `<a href="#${s.id}">${s.querySelector('h2').textContent}</a>`).join('');
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+document.getElementById('cherche').addEventListener('input', e => {
+  const mots = norm(e.target.value).split(/\s+/).filter(Boolean);
+  secs.forEach(s => s.classList.toggle('cache', mots.length > 0 && !mots.every(m => norm(s.textContent).includes(m))));
+});
+}
+</script>
+</body>
+</html>

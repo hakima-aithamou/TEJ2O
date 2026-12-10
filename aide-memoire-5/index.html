@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Unité 5 · Aide-mémoire</title>
+<link rel="stylesheet" href="../algo/lecon.css">
+<style>
+/* Student cheat sheet of unit 5: general form of each instruction in pseudocode and in Python (published lessons only) */
+html{visibility:hidden}
+.am-t{width:100%;border-collapse:collapse;margin-top:10px}
+.am-t th,.am-t td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.am-t thead th{background:#1d4a3b;color:var(--gold);font-size:16px}
+.am-t td:first-child{width:18%;font-weight:800;color:var(--gold)}
+.am-t td:first-child small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:3px}
+.am-t pre{margin:0;background:#06130f;border:1px solid #24473b;border-radius:10px;padding:8px 10px;font:14px/1.55 ui-monospace,Consolas,Menlo,monospace;white-space:pre;overflow:auto;color:#eef7f2}
+.am-t pre .ln{display:inline-block;min-width:2ch;margin-right:1ch;padding-right:.5ch;text-align:right;color:#6f8f83;border-right:1px solid #2f5246;user-select:none}
+.am-t .avenir{color:var(--muted);font-style:italic}
+.outils-am{display:flex;justify-content:flex-end;margin:0 0 6px}
+.outils-am button{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.vide-am{color:var(--muted);padding:14px 16px;border:1px dashed var(--line);border-radius:12px}
+@media print{.tej-nav,.outils-am{display:none!important}body{background:#fff;color:#000}.am-t th,.am-t td{border-color:#999}.am-t thead th{background:#eee;color:#000}.am-t td:first-child{color:#000}.am-t pre{background:#f4f4f4;border-color:#ccc;color:#000}.am-t tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html#unite-5">← Accueil TEJ2O</a><span>Unité 5 · Aide-mémoire</span></nav>
+<main class="shell">
+<header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Aide-mémoire</div></div><span class="pill">Aide-mémoire</span></header>
+<div class="outils-am"><button type="button" onclick="window.print()">🖨 Imprimer</button></div>
+<h1 style="margin:0 0 4px">📌 Aide-mémoire de l’unité 5</h1>
+<p class="small">La forme générale de chaque instruction, en pseudocode et en Python.</p>
+<div id="am"></div>
+<div class="footer">TEJ2O · Unité 5 · Aide-mémoire</div>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/+esm';
+const db=createClient('https://dcnfxwtszqeqfaxlbfbl.supabase.co','sb_publishable_UTy7pKbk6xnw6mjRoy08GQ_5OuU1ymE');
+// One row per instruction: general form in pseudocode and in Python, with the lessons that teach them (internal numbers).
+const R=[
+ ['Variable','donner une valeur',8,'nom ← valeur',13,'nom = valeur'],
+ ['Lire et afficher','',7,'LIRE nom\nAFFICHER « texte », nom',14,'nom = input("question")\nprint("texte", nom)'],
+ ['Comparer','',9,'=   ≠   <   >   ≤   ≥',15,'==   !=   <   >   <=   >='],
+ ['Si','une décision',9,'SI condition ALORS\n    instructions\nSINON SI condition ALORS\n    instructions\nSINON\n    instructions\nFIN SI',15,'if condition:\n    instructions\nelif condition:\n    instructions\nelse:\n    instructions'],
+ ['Et / Ou','',9,'condition1 ET condition2\ncondition1 OU condition2',16,'condition1 and condition2\ncondition1 or condition2'],
+ ['Répéter n fois','nombre de tours connu',10,'RÉPÉTER n FOIS\n    instructions\nFIN RÉPÉTER',17,'for i in range(n):\n    instructions'],
+ ['Tant que','nombre de tours inconnu',10,'TANT QUE condition\n    instructions\nFIN TANT QUE',17,'while condition:\n    instructions'],
+ ['Fonction','',null,'',18,'def nom(parametre):\n    instructions\n    return valeur\n\nnom(valeur)']];
+const z=document.getElementById('am');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const code=t=>'<pre>'+t.split('\n').map((l,i)=>`<span class="ln">${i+1}</span>${esc(l)}`).join('\n')+'</pre>';
+try{
+ const {data:{session}}=await db.auth.getSession();
+ if(!session){location.replace('../index.html');throw 0}
+ const {data:me}=await db.rpc('tej2o_me');
+ let ouvertes=null;
+ if(me?.role!=='teacher'){
+  // Students: only what their class has seen (published lessons).
+  const ids=(me?.classes||[]).map(c=>c.id);
+  const {data:rel}=ids.length?await db.from('tej2o_releases').select('activity_id,enabled,available_at').in('class_id',ids):{data:[]};
+  ouvertes=new Set((rel||[]).filter(r=>r.enabled&&(!r.available_at||Date.parse(r.available_at)<=Date.now())).map(r=>r.activity_id));
+ }
+ const vu=n=>n!=null&&(!ouvertes||ouvertes.has('lesson'+n));
+ const lignes=R.filter(r=>vu(r[2])||vu(r[4])).map(([t,sous,la,a,lb,b])=>`<tr><td>${t}${sous?`<small>${sous}</small>`:''}</td><td>${vu(la)?code(a):'<span class="avenir">—</span>'}</td><td>${vu(lb)?code(b):'<span class="avenir">à venir</span>'}</td></tr>`).join('');
+ z.innerHTML=lignes?`<div class="tbl"><table class="am-t"><thead><tr><th></th><th>Pseudocode</th><th>Python</th></tr></thead><tbody>${lignes}</tbody></table></div>`:'<p class="vide-am">Aucune leçon de l’unité 5 n’est encore publiée.</p>';
+ document.documentElement.style.visibility='visible';
+}catch(e){if(e!==0){z.innerHTML='<p class="vide-am">Impossible de charger l’aide-mémoire.</p>';document.documentElement.style.visibility='visible'}}
+</script>
+</body>
+</html>

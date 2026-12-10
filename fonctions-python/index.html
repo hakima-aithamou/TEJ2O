@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Unité 5 · Fonctions de Python</title>
+<link rel="stylesheet" href="../algo/lecon.css">
+<style>
+/* Two-column reference table of the Python functions used in unit 5 */
+.memo{width:100%;border-collapse:collapse;margin:8px 0 4px}
+.memo th,.memo td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.memo thead th{background:#1d4a3b;color:var(--gold);font-size:15px}
+.memo td:first-child{width:34%}
+.memo .grp td{background:#173d32;color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.memo code,.memo .ex{font:14px/1.5 ui-monospace,Consolas,Menlo,monospace}
+.memo td:first-child code{color:#9fe5b7;font-size:15px;font-weight:700}
+.memo .ex{display:block;margin-top:6px;background:#06130f;border:1px solid #24473b;border-radius:8px;padding:6px 10px;white-space:pre-wrap;color:#eef7f2}
+.memo .res{color:var(--gold)}
+.memo .plus{display:inline-block;margin-top:4px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.card h2{margin-top:0}.intro a{color:var(--gold)}
+.vues{display:flex;gap:12px;margin:0 0 16px}
+.vues button{flex:1;font:800 18px system-ui;padding:14px 18px;border-radius:14px;background:#1d4a3b;color:var(--text);border:2px solid #4c7f6d;cursor:pointer}
+.vues button.on{background:var(--gold);color:#10261f;border-color:var(--gold)}
+.choix{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.03)}
+.choix button{font-weight:700;padding:7px 13px;border-radius:9px;background:#1d4a3b;color:var(--text);border:1px solid #4c7f6d;cursor:pointer}
+.choix button.on{background:var(--gold);color:#10261f;border-color:var(--gold)}
+.choix p{flex-basis:100%;margin:2px 0 0}
+.memo .neuf{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:#10261f;background:var(--gold);border-radius:20px;padding:1px 7px;vertical-align:middle}
+.memo .quand{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.astuce{background:#214738;border-left:4px solid var(--gold);padding:10px 13px;border-radius:7px;margin:14px 0}
+@media print{
+  body{background:#fff;color:#000;font-size:12px}.tej-nav,.no-print{display:none}
+  .card{background:#fff;border:0;padding:0;margin:0}h1,h2{color:#000}
+  .memo th,.memo td{border:1px solid #888;padding:6px 8px}.memo thead th,.memo .grp td{background:#e7e6e6;color:#000}
+  .memo td:first-child code{color:#000}.memo .ex{background:#f2f2f2;border-color:#bbb;color:#000}.memo .res{color:#000;font-weight:700}
+  .astuce{background:#f2f2f2;color:#000}.memo tr{break-inside:avoid}.memo .neuf{background:none;color:#000;border:1px solid #000}
+}
+/* Inside an evaluation (?eval=1): only the tables, no links leaving the page. */
+.eval .tej-nav,.eval .intro,.eval #choix{display:none}.eval a{pointer-events:none}.eval .shell{padding-top:8px}
+/* Inside the site page (?integre=1): the site menu already chooses the view, so only the lesson choice and the tables are shown. */
+.integre .tej-nav,.integre .intro,.integre .vues{display:none}.integre .shell{padding-top:10px}
+</style>
+<script>if (/[?&]eval=1/.test(location.search)) document.documentElement.classList.add('eval');
+if (/[?&]integre=1/.test(location.search)) document.documentElement.classList.add('integre');</script>
+</head>
+<body>
+<nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html#u5-python">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav>
+<main class="shell">
+<div class="intro"><div><h1>Fonctions de Python</h1><p class="small">Les fonctions et les opérateurs utiles pour coder, avec un exemple pour chacun. Le glossaire grandit à chaque leçon : choisis ta leçon pour voir tout ce que tu as déjà utilisé. Garde cette page ouverte pendant que tu programmes.</p></div>
+<button type="button" class="no-print" onclick="window.print()">🖨 Imprimer</button></div>
+
+<div class="choix no-print" id="choix"><span>Glossaire jusqu’à la leçon :</span>
+<button data-j="7">7</button><button data-j="8">8</button><button data-j="9">9</button><button data-j="10">10</button><button data-j="11">11</button><button data-j="12">12</button><button data-j="99">Tout</button>
+<p class="small" id="choixInfo"></p></div>
+<div class="vues no-print" role="tablist"><button type="button" data-v="fonctions">🧰 Fonctions</button><button type="button" data-v="operateurs">➗ Opérateurs</button></div>
+<section class="card" id="sec-fonctions">
+<h2>Fonctions de Python</h2>
+<table class="memo">
+<thead><tr><th>Fonction</th><th>À quoi elle sert</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Afficher et lire</td></tr>
+<tr data-l="7"><td><code>print(...)</code></td><td>Affiche à l’écran ce qui est entre les parenthèses. Plusieurs valeurs séparées par des virgules s’affichent avec un espace entre elles.
+<span class="ex">print("Total :", 12)
+<span class="res"># affiche : Total : 12</span></span></td></tr>
+<tr data-l="8"><td><code>input("question")</code></td><td>Affiche la question, puis attend que l’utilisateur tape sa réponse et appuie sur Entrée. La réponse est toujours du <b>texte</b>.
+<span class="ex">nom = input("Ton prénom ? ")</span></td></tr>
+
+<tr class="grp"><td colspan="2">Changer le type d’une valeur</td></tr>
+<tr data-l="8"><td><code>int(...)</code></td><td>Transforme une valeur en <b>nombre entier</b>. On l’utilise avec <code>input</code> pour pouvoir calculer avec la réponse.
+<span class="ex">age = int(input("Ton âge ? "))
+print(age + 1)</span></td></tr>
+<tr data-l="8"><td><code>float(...)</code></td><td>Transforme une valeur en <b>nombre décimal</b>. En Python, on écrit le point : <code>2.5</code>, pas <code>2,5</code>.
+<span class="ex">prix = float(input("Prix ? "))</span></td></tr>
+<tr data-l="8"><td><code>str(...)</code><br><span class="plus">pour aller plus loin</span></td><td>Transforme un nombre en <b>texte</b>.
+<span class="ex">str(12)   <span class="res"># donne "12"</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Calculer</td></tr>
+<tr data-l="11"><td><code>round(nombre)</code><br><code>round(nombre, chiffres)</code></td><td>Arrondit un nombre : à l’entier, ou avec le nombre de chiffres après le point demandé.
+<span class="ex">round(7.6)         <span class="res"># donne 8</span>
+round(3.14159, 2)  <span class="res"># donne 3.14</span></span></td></tr>
+<tr data-l="10"><td><code>len(texte)</code></td><td>Donne le nombre de caractères d’un texte (sa longueur).
+<span class="ex">len("chat")   <span class="res"># donne 4</span></span></td></tr>
+<tr data-l="12"><td><code>abs(nombre)</code><br><span class="plus">pour aller plus loin</span></td><td>Donne la valeur absolue : le nombre sans son signe moins.
+<span class="ex">abs(-7)   <span class="res"># donne 7</span></span></td></tr>
+<tr data-l="12"><td><code>max(a, b, ...)</code><br><code>min(a, b, ...)</code><br><span class="plus">pour aller plus loin</span></td><td>Donne la plus grande valeur (<code>max</code>) ou la plus petite (<code>min</code>).
+<span class="ex">max(4, 9, 2)   <span class="res"># donne 9</span>
+min(4, 9, 2)   <span class="res"># donne 2</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Répéter</td></tr>
+<tr data-l="11"><td><code>range(fin)</code><br><code>range(début, fin)</code><br><code>range(début, fin, pas)</code></td><td>Donne une suite de nombres pour la boucle <code>for</code>. Elle commence à <b>début</b> (0 si on ne le donne pas) et s’arrête <b>avant</b> la fin. Le <b>pas</b> est l’écart entre deux nombres.
+<span class="ex">range(4)          <span class="res"># 0, 1, 2, 3</span>
+range(1, 5)       <span class="res"># 1, 2, 3, 4</span>
+range(0, 20, 5)   <span class="res"># 0, 5, 10, 15</span></span></td></tr>
+
+<tr class="grp"><td colspan="2">Créer mes propres fonctions</td></tr>
+<tr data-l="12"><td><code>def nom(paramètres):</code></td><td>Crée une fonction : un bloc d’instructions avec un nom, qu’on peut réutiliser. Les lignes du bloc sont décalées de 4 espaces. Elle s’exécute seulement quand on l’<b>appelle</b> par son nom.
+<span class="ex">def saluer(prenom):
+    print("Bonjour", prenom)
+
+saluer("Maya")   <span class="res"># affiche : Bonjour Maya</span></span></td></tr>
+<tr data-l="12"><td><code>return valeur</code></td><td>Renvoie un résultat à l’endroit où la fonction a été appelée. On peut ensuite le garder dans une variable ou l’afficher.
+<span class="ex">def double(n):
+    return n * 2
+
+print(double(5))   <span class="res"># affiche : 10</span></span></td></tr>
+</tbody>
+</table>
+<p class="astuce"><b>Astuce :</b> une fonction s’écrit toujours avec des parenthèses, même vides. Les valeurs qu’on met entre les parenthèses s’appellent les <b>arguments</b>.</p>
+</section>
+
+<section class="card" id="sec-operateurs">
+<h2>Opérateurs de Python</h2>
+<table class="memo">
+<thead><tr><th>Opérateur</th><th>À quoi il sert</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="2">Opérateurs arithmétiques (calculer)</td></tr>
+<tr data-l="7"><td><code>+</code></td><td>Addition. Avec deux textes, les colle ensemble.
+<span class="ex">7 + 2           <span class="res"># donne 9</span>
+"Bon" + "jour"  <span class="res"># donne "Bonjour"</span></span></td></tr>
+<tr data-l="7"><td><code>-</code></td><td>Soustraction.
+<span class="ex">7 - 2   <span class="res"># donne 5</span></span></td></tr>
+<tr data-l="7"><td><code>*</code></td><td>Multiplication. Avec un texte, le répète.
+<span class="ex">7 * 2      <span class="res"># donne 14</span>
+"ha" * 3   <span class="res"># donne "hahaha"</span></span></td></tr>
+<tr data-l="7"><td><code>/</code></td><td>Division. Le résultat est toujours un nombre décimal.
+<span class="ex">7 / 2   <span class="res"># donne 3.5</span>
+8 / 2   <span class="res"># donne 4.0</span></span></td></tr>
+<tr data-l="9"><td><code>//</code></td><td>Division entière : combien de <b>fois entières</b> le diviseur entre dans le nombre. On garde le quotient, sans partie décimale.
+<span class="ex">17 // 5   <span class="res"># donne 3  (5 entre 3 fois dans 17)</span>
+20 // 4   <span class="res"># donne 5</span>
+7 // 10   <span class="res"># donne 0</span></span></td></tr>
+<tr data-l="9"><td><code>%</code></td><td>Modulo : le <b>reste</b> de la division entière, ce qui reste après avoir enlevé les fois entières.
+<span class="ex">17 % 5    <span class="res"># donne 2  (17 = 5 × 3 + 2)</span>
+20 % 4    <span class="res"># donne 0  (pas de reste)</span>
+7 % 10    <span class="res"># donne 7</span></span>
+<span class="ex">n = 14
+if n % 2 == 0:
+    print("pair")     <span class="res"># reste 0 : n est pair</span></span></td></tr>
+<tr data-l="9" class="duo"><td><code>//</code> et <code>%</code><br>ensemble</td><td>Comme la division posée à l’école : <b>17 ÷ 5 = 3 reste 2</b>. <code>//</code> donne le <b>3</b>, <code>%</code> donne le <b>2</b>. On peut toujours vérifier : <code>5 * 3 + 2</code> redonne 17.
+<span class="ex">secondes = 135
+minutes = secondes // 60   <span class="res"># 2 minutes</span>
+reste = secondes % 60      <span class="res"># 15 secondes</span>
+print(minutes, "min", reste, "s")   <span class="res"># affiche : 2 min 15 s</span></span></td></tr>
+<tr data-l="7"><td><code>**</code></td><td>Puissance (exposant).
+<span class="ex">2 ** 3   <span class="res"># donne 8</span></span></td></tr>
+<tr class="grp"><td colspan="2">Opérateurs d’affectation (ranger une valeur)</td></tr>
+<tr data-l="7"><td><code>=</code></td><td>Range la valeur de droite dans la variable de gauche. Ce n’est <b>pas</b> une comparaison.
+<span class="ex">score = 10</span></td></tr>
+<tr data-l="7"><td><code>+=</code></td><td>Ajoute à la valeur précédente. <code>score += 5</code> veut dire <code>score = score + 5</code>.
+<span class="ex">score = 10
+score += 5   <span class="res"># score vaut 15</span></span></td></tr>
+<tr data-l="7"><td><code>-=</code></td><td>Enlève de la valeur précédente. <code>vies -= 1</code> veut dire <code>vies = vies - 1</code>.
+<span class="ex">vies = 3
+vies -= 1   <span class="res"># vies vaut 2</span></span></td></tr>
+<tr data-l="7"><td><code>*=</code></td><td>Multiplie la valeur précédente.
+<span class="ex">prix = 4
+prix *= 3   <span class="res"># prix vaut 12</span></span></td></tr>
+<tr data-l="7"><td><code>/=</code></td><td>Divise la valeur précédente (résultat décimal).
+<span class="ex">total = 9
+total /= 2   <span class="res"># total vaut 4.5</span></span></td></tr>
+<tr data-l="9"><td><code>//=</code><br><code>%=</code><br><code>**=</code></td><td>Même principe avec la division entière, le reste et la puissance.
+<span class="ex">n = 17
+n //= 5   <span class="res"># n vaut 3</span>
+n **= 2   <span class="res"># n vaut 9</span></span></td></tr>
+<tr class="grp"><td colspan="2">Opérateurs de comparaison (résultat : True ou False)</td></tr>
+<tr data-l="9"><td><code>==</code></td><td>Égal à. On met <b>deux</b> signes <code>=</code> pour comparer.
+<span class="ex">5 == 5   <span class="res"># True</span></span></td></tr>
+<tr data-l="9"><td><code>!=</code></td><td>Différent de.
+<span class="ex">5 != 3   <span class="res"># True</span></span></td></tr>
+<tr data-l="9"><td><code>&lt;</code><br><code>&gt;</code></td><td>Plus petit que, plus grand que.
+<span class="ex">2 &lt; 8   <span class="res"># True</span>
+2 &gt; 8   <span class="res"># False</span></span></td></tr>
+<tr data-l="9"><td><code>&lt;=</code><br><code>&gt;=</code></td><td>Plus petit ou égal, plus grand ou égal.
+<span class="ex">age = 16
+age &gt;= 16   <span class="res"># True</span></span></td></tr>
+<tr class="grp"><td colspan="2">Opérateurs logiques (combiner des conditions)</td></tr>
+<tr data-l="10"><td><code>and</code></td><td>Vrai seulement si les <b>deux</b> conditions sont vraies.
+<span class="ex">age = 15
+age &gt;= 13 and age &lt;= 17   <span class="res"># True</span></span></td></tr>
+<tr data-l="10"><td><code>or</code></td><td>Vrai si <b>au moins une</b> des conditions est vraie.
+<span class="ex">jour = "samedi"
+jour == "samedi" or jour == "dimanche"   <span class="res"># True</span></span></td></tr>
+<tr data-l="10"><td><code>not</code></td><td>Inverse la condition : vrai devient faux, faux devient vrai.
+<span class="ex">fini = False
+not fini   <span class="res"># True</span></span></td></tr>
+</tbody>
+</table>
+<p class="astuce"><b>Ordre des calculs :</b> comme en maths, Python fait d’abord <code>**</code>, puis <code>*</code> <code>/</code> <code>//</code> <code>%</code>, puis <code>+</code> <code>-</code>. Ensuite viennent les comparaisons, puis <code>not</code>, <code>and</code> et <code>or</code>. Les parenthèses passent avant tout : <code>(2 + 3) * 4</code> donne 20.</p>
+</section>
+</main>
+<script>
+// Cumulative glossary: ?jusqu=N shows only what was used up to Python lesson N; rows first used in lesson N are marked "nouveau".
+(function () {
+  const rows = [...document.querySelectorAll('.memo tr[data-l]')];
+  rows.forEach(r => { const q = document.createElement('span'); q.className = 'quand'; q.textContent = 'vu à la leçon ' + r.dataset.l; r.cells[0].appendChild(q); });
+  // Two views: functions or operators (#fonctions / #operateurs in the address).
+  let vue = location.hash === '#operateurs' ? 'operateurs' : 'fonctions', courant = 99;
+  document.querySelectorAll('.vues button').forEach(b => b.addEventListener('click', () => {
+    vue = b.dataset.v; show(courant);
+    try { history.replaceState(null, '', location.search + '#' + vue); } catch (e) {}
+  }));
+  function show(n) {
+    courant = n;
+    document.querySelectorAll('.vues button').forEach(b => b.classList.toggle('on', b.dataset.v === vue));
+    document.querySelector('.intro h1').textContent = vue === 'operateurs' ? 'Opérateurs de Python' : 'Fonctions de Python';
+    rows.forEach(r => {
+      const l = +r.dataset.l; r.hidden = l > n;
+      const old = r.querySelector('.neuf'); if (old) old.remove();
+      if (n < 99 && l === n) { const b = document.createElement('span'); b.className = 'neuf'; b.textContent = 'nouveau'; [...r.cells[0].querySelectorAll('code')].pop().after(b); }
+    });
+    // Hide group titles and whole sections with nothing to show.
+    document.querySelectorAll('.memo tr.grp').forEach(g => {
+      let x = g.nextElementSibling, any = false;
+      while (x && !x.classList.contains('grp')) { if (!x.hidden) any = true; x = x.nextElementSibling; }
+      g.hidden = !any;
+    });
+    document.querySelectorAll('section.card').forEach(sec => { sec.hidden = sec.id !== 'sec-' + vue || !sec.querySelector('tr[data-l]:not([hidden])'); });
+    document.querySelectorAll('#choix button').forEach(b => b.classList.toggle('on', +b.dataset.j === n));
+    document.getElementById('choixInfo').textContent = n < 99
+      ? 'Tout ce qui a été utilisé de la leçon 7 à la leçon ' + n + '. Les éléments marqués « nouveau » arrivent à la leçon ' + n + '.'
+      : 'Tout le glossaire de l’unité.';
+    document.title = 'TEJ2O | Unité 5 · ' + (vue === 'operateurs' ? 'Opérateurs' : 'Fonctions') + ' de Python' + (n < 99 ? ' (jusqu’à la leçon ' + n + ')' : '');
+  }
+  document.querySelectorAll('#choix button').forEach(b => b.addEventListener('click', () => {
+    const n = +b.dataset.j; show(n);
+    try { history.replaceState(null, '', (n < 99 ? '?jusqu=' + n : location.pathname) + '#' + vue); } catch (e) {}
+  }));
+  const n = parseInt(new URLSearchParams(location.search).get('jusqu'), 10);
+  show(n >= 7 && n <= 12 ? n : 99);
+})();
+</script>
+</body>
+</html>

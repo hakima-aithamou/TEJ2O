@@ -1,0 +1,346 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Leçon 10 — Python : and et or</title>
+<link rel="stylesheet" href="../algo/lecon.css"></head><body data-activity="lesson16"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav><main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Leçon 10 — Python : and et or</div></div><span class="pill">Unité 5</span></header><div class="intro"><div><h1>Combiner des conditions</h1><div class="small">Une vidéo avec son résumé, des questions pour vérifier ta compréhension, puis un devoir : six questions, puis deux programmes du plus facile au plus difficile.</div></div><div class="small" id="stepLabel"></div></div><div class="tabs" id="tabs"></div><div class="progress"><div class="fill" id="fill"></div></div><section id="content" aria-live="polite"></section><div class="nav"><button id="prev">← Précédent</button><span class="hint" id="navHint"></span><button id="next">Suivant →</button></div><div class="footer">TEJ2O · Unité 5 · Algorithmes et Python</div></main>
+<script>
+const LECON = {
+ "num": 16,
+ "aff": 10,
+ "titre": "Python : and et or",
+ "labels": [
+  "1 · Vidéo et résumé",
+  "2 · Questions",
+  "Devoir · 6 questions + 2 programmes"
+ ],
+ "stages": [
+  {
+   "type": "video",
+   "title": "Vidéo : and et or",
+   "scenes": [
+    {
+     "titre": "Leçon 10 · Python",
+     "sous": "and et or",
+     "dit": "Bienvenue ! Dans cette leçon, tu vas combiner des conditions en Python avec and et or."
+    },
+    {
+     "titre": "and",
+     "sous": "Et : les deux doivent être vraies",
+     "dit": "**and** veut dire **et** : la condition entière est vraie **seulement si les deux** parties sont vraies."
+    },
+    {
+     "code": "True and True    →  True\nTrue and False   →  False\nFalse and True   →  False\nFalse and False  →  False",
+     "dit": "Voici la table de and. Une seule partie fausse, et tout devient faux."
+    },
+    {
+     "code": "age = 12\ntaille = 110\nif age >= 10 and taille >= 120:\n    print(\"Accès\")\nelse:\n    print(\"Refusé\")",
+     "sortie": "Refusé",
+     "dit": "Pour le manège, il faut au moins 10 ans **et** au moins 120 centimètres. L’âge est bon, mais pas la taille : accès refusé."
+    },
+    {
+     "code": "age = 13\nif age >= 10 and <= 15:\n    print(\"Groupe B\")",
+     "sortie": "",
+     "erreur": "SyntaxError : invalid syntax",
+     "dit": "Attention : il faut écrire la variable **dans chaque condition**. Sinon, Python affiche une erreur de syntaxe."
+    },
+    {
+     "code": "age = 13\nif age >= 10 and age <= 15:\n    print(\"Groupe B\")",
+     "sortie": "Groupe B",
+     "dit": "La bonne écriture : age plus grand ou égal à 10, **and** age plus petit ou égal à 15."
+    },
+    {
+     "titre": "or",
+     "sous": "Ou : au moins une doit être vraie",
+     "dit": "**or** veut dire **ou** : la condition entière est vraie si **au moins une** partie est vraie."
+    },
+    {
+     "code": "True or True    →  True\nTrue or False   →  True\nFalse or True   →  True\nFalse or False  →  False",
+     "dit": "Voici la table de or. Elle est fausse seulement quand **les deux** parties sont fausses."
+    },
+    {
+     "code": "j = \"dimanche\"\nif j == \"samedi\" or j == \"dimanche\":\n    print(\"Congé\")\nelse:\n    print(\"École\")",
+     "sortie": "Congé",
+     "dit": "Samedi **ou** dimanche : une seule des deux suffit. Ici, c’est dimanche : congé !"
+    },
+    {
+     "titre": "and ou or ?",
+     "sous": "Lis la phrase en français",
+     "dit": "Comment choisir ? Lis la règle en français."
+    },
+    {
+     "code": "« 16 ans ET un permis »  →  and\n« pluie OU neige »       →  or\n« < 0 OU > 35 »          →  or",
+     "note": "Toutes → `and` · une seule → `or`",
+     "dit": "Si **toutes** les règles doivent être respectées : and. Si **une seule** situation suffit : or."
+    },
+    {
+     "code": "mot = \"soleil\"\nprint(len(mot))",
+     "sortie": "6",
+     "dit": "Une dernière fonction pour le défi : **len** donne le nombre de caractères d’un texte. soleil a 6 lettres."
+    },
+    {
+     "code": "nom = \"maya\"\nmdp = \"monchatdort12\"\nif len(mdp) >= 12 and mdp != nom:\n    print(\"Accepté\")\nelse:\n    print(\"Refusé\")",
+     "sortie": "Accepté",
+     "dit": "Un bon mot de passe a au moins 12 caractères **et** n’est pas le nom d’utilisateur. Les deux règles sont respectées : accepté."
+    },
+    {
+     "titre": "À retenir",
+     "sous": "and : tout vrai · or : un seul suffit",
+     "dit": "À retenir : and est vrai seulement si tout est vrai. or est vrai si une seule partie l’est. Et on répète la variable dans chaque condition. Lis le résumé, puis réponds aux questions !"
+    }
+   ],
+   "resume": {
+    "points": [
+     "`and` (et) : vrai **seulement si les deux** conditions sont vraies.",
+     "`or` (ou) : vrai si **au moins une** condition est vraie ; faux seulement si les deux sont fausses.",
+     "On répète la variable dans chaque condition : `age >= 10 and age <= 15`.",
+     "Toutes les règles doivent être respectées → `and` ; une seule situation suffit → `or`.",
+     "`len(texte)` donne le nombre de caractères : `len(\"chat\")` vaut 4."
+    ]
+   }
+  },
+  {
+   "type": "quiz",
+   "title": "Questions sur la vidéo",
+   "questions": [
+    {
+     "code": "a = 5\nb = 12\nprint(a > 3 and b < 10)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "True",
+      "False",
+      "5 12",
+      "Une erreur"
+     ],
+     "correct": 1,
+     "why": "a > 3 est vrai, mais b < 10 est faux. Avec and, une seule partie fausse suffit pour que tout soit faux."
+    },
+    {
+     "code": "a = 5\nb = 12\nprint(a > 3 or b < 10)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "True",
+      "False",
+      "5 12",
+      "Une erreur"
+     ],
+     "correct": 0,
+     "why": "Avec or, une seule partie vraie suffit : a > 3 est vrai, donc tout est vrai."
+    },
+    {
+     "consigne": "Quelle condition vérifie que t est entre 18 et 25 (inclus) ?",
+     "opts": [
+      "t >= 18 and <= 25",
+      "t >= 18 or t <= 25",
+      "t >= 18 and t <= 25",
+      "t > 18 and t < 25"
+     ],
+     "correct": 2,
+     "why": "Il faut les deux limites en même temps (and), écrire t dans chaque condition, et inclure 18 et 25 avec >= et <=. Avec or, tous les nombres seraient acceptés."
+    },
+    {
+     "consigne": "Règle : « Alerte si la température est plus petite que 0 ou plus grande que 35. » Quelle condition est correcte ?",
+     "opts": [
+      "t < 0 and t > 35",
+      "t < 0 or t > 35",
+      "t > 0 or t < 35",
+      "t < 0 or > 35"
+     ],
+     "correct": 1,
+     "why": "Une seule des deux situations suffit : or. Avec and, aucune température ne pourrait être à la fois sous 0 et au-dessus de 35."
+    },
+    {
+     "code": "mdp = \"chat\"\nprint(len(mdp) >= 12)",
+     "consigne": "Qu’affiche ce programme ?",
+     "opts": [
+      "4",
+      "12",
+      "True",
+      "False"
+     ],
+     "correct": 3,
+     "why": "len(\"chat\") vaut 4, et 4 >= 12 est faux : le programme affiche False."
+    }
+   ]
+  }
+ ],
+ "questions": [
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "Oui",
+    "Non",
+    "Oui puis Non",
+    "Une erreur"
+   ],
+   1,
+   "15 > 10 est vrai, mais 15 < 12 est faux. Avec and, tout est faux.",
+   "n = 15\nif n > 10 and n < 12:\n    print(\"Oui\")\nelse:\n    print(\"Non\")"
+  ],
+  [
+   "L’utilisateur entre 36. Qu’affiche ce programme ?",
+   [
+    "Normal",
+    "Alerte",
+    "Les deux",
+    "Une erreur"
+   ],
+   1,
+   "36 > 35 est vrai. Avec or, une seule condition vraie suffit.",
+   "t = int(input())\nif t < 0 or t > 35:\n    print(\"Alerte\")\nelse:\n    print(\"Normal\")"
+  ],
+  [
+   "Quelle condition vérifie qu’une note est entre 0 et 100 ?",
+   [
+    "note >= 0 or note <= 100",
+    "note >= 0 and note <= 100",
+    "note >= 0 and <= 100",
+    "0 and 100"
+   ],
+   1,
+   "Les deux règles doivent être vraies : and. Il faut répéter note dans chaque condition."
+  ],
+  [
+   "Pourquoi cette condition est-elle mal écrite ?",
+   [
+    "Il faut répéter jour == après or",
+    "or ne marche pas avec du texte",
+    "Il manque des parenthèses",
+    "Elle est correcte"
+   ],
+   0,
+   "Python lit « or \"dimanche\" » tout seul, ce qui est toujours considéré comme vrai. Il faut écrire jour == \"samedi\" or jour == \"dimanche\".",
+   "if jour == \"samedi\" or \"dimanche\":"
+  ],
+  [
+   "Qu’affiche ce programme ?",
+   [
+    "Entrée",
+    "Refus",
+    "Rien",
+    "Une erreur"
+   ],
+   0,
+   "billet vaut \"oui\" : la première condition est vraie. Avec or, cela suffit.",
+   "billet = \"oui\"\ninvite = \"non\"\nif billet == \"oui\" or invite == \"oui\":\n    print(\"Entrée\")\nelse:\n    print(\"Refus\")"
+  ],
+  [
+   "Le mot de passe \"tigre\" et le nom \"leo\". Qu’affiche ce programme ?",
+   [
+    "Accepté",
+    "Refusé",
+    "5",
+    "Une erreur"
+   ],
+   1,
+   "len(\"tigre\") vaut 5 : 5 >= 12 est faux. Avec and, tout est faux.",
+   "if len(mdp) >= 12 and mdp != nom:\n    print(\"Accepté\")\nelse:\n    print(\"Refusé\")"
+  ]
+ ],
+ "ecrire": [
+  {
+   "titre": "La location de vélo",
+   "py": true,
+   "enonce": "Le programme lit l’âge (entier), puis si la personne a un casque (oui ou non). La location est acceptée seulement si la personne a 12 ans ou plus ET un casque. Il affiche « Location acceptée », sinon « Location refusée ».\nExemples : 14 et oui → Location acceptée ; 14 et non → Location refusée ; 10 et oui → Location refusée",
+   "depart": "# Entrée : l’âge (int), puis casque (oui ou non)\n\n# Traitement : une condition avec and\n\n# Sortie : le message\n",
+   "entrees": [
+    "14",
+    "oui"
+   ],
+   "require": [
+    {
+     "re": "\\band\\b",
+     "msg": "Les deux conditions doivent être vraies : utilise `and`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "14",
+      "oui"
+     ],
+     "out": "Location acceptée"
+    },
+    {
+     "in": [
+      "14",
+      "non"
+     ],
+     "out": "Location refusée"
+    },
+    {
+     "in": [
+      "10",
+      "oui"
+     ],
+     "out": "Location refusée"
+    },
+    {
+     "in": [
+      "12",
+      "oui"
+     ],
+     "out": "Location acceptée"
+    }
+   ],
+   "verif": [
+    "`age = int(input(...))` et `casque = input(...)`",
+    "la condition `age >= 12 and casque == \"oui\"`",
+    "`else` pour « Location refusée »"
+   ],
+   "modele": "age = int(input(\"Âge ? \"))\ncasque = input(\"Casque (oui ou non) ? \")\nif age >= 12 and casque == \"oui\":\n    print(\"Location acceptée\")\nelse:\n    print(\"Location refusée\")"
+  },
+  {
+   "titre": "La livraison gratuite",
+   "py": true,
+   "enonce": "Le programme lit le montant de l’achat (entier), puis si la personne est membre (oui ou non). La livraison est gratuite si le montant est de 50 $ ou plus OU si la personne est membre. Il affiche « Livraison gratuite », sinon « Livraison : 5 $ ».\nExemples : 60 et non → Livraison gratuite ; 20 et oui → Livraison gratuite ; 20 et non → Livraison : 5 $",
+   "depart": "# Entrée : le montant (int), puis membre (oui ou non)\n\n# Traitement : une condition avec or\n\n# Sortie : le message\n",
+   "entrees": [
+    "20",
+    "oui"
+   ],
+   "require": [
+    {
+     "re": "\\bor\\b",
+     "msg": "Une seule des deux conditions suffit : utilise `or`."
+    }
+   ],
+   "tests": [
+    {
+     "in": [
+      "60",
+      "non"
+     ],
+     "out": "Livraison gratuite"
+    },
+    {
+     "in": [
+      "20",
+      "oui"
+     ],
+     "out": "Livraison gratuite"
+    },
+    {
+     "in": [
+      "20",
+      "non"
+     ],
+     "out": "Livraison : 5 $"
+    },
+    {
+     "in": [
+      "50",
+      "non"
+     ],
+     "out": "Livraison gratuite"
+    }
+   ],
+   "verif": [
+    "`montant = int(input(...))` et `membre = input(...)`",
+    "la condition `montant >= 50 or membre == \"oui\"`",
+    "`else` pour « Livraison : 5 $ »"
+   ],
+   "modele": "montant = int(input(\"Montant ? \"))\nmembre = input(\"Membre (oui ou non) ? \")\nif montant >= 50 or membre == \"oui\":\n    print(\"Livraison gratuite\")\nelse:\n    print(\"Livraison : 5 $\")"
+  }
+ ]
+};
+</script>
+<script src="../algo/python.js"></script>
+<script src="../algo/lecon.js"></script>
+<script src="../corrige-questions.js"></script><script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;const c=window.TEJ2O?.corrige;if(c){openCorrige(c)}else if(new URLSearchParams(location.search).has("devoir")&&(window.TEJ2O?.teacher||window.TEJ2O?.homeworkOpen))go(stages.length)}catch(err){console.error("Accès TEJ2O",err);const box=document.createElement("aside");box.style="padding:18px;margin:16px;border:2px solid #d5a83b;background:#163a2e;color:#fff";box.textContent="Impossible de vérifier l’accès à cette leçon. Vérifie Internet et ouvre le site depuis son adresse HTTPS.";document.body.prepend(box)}</script><script src="../mes-documents.js"></script><script src="../telecharger.js"></script></body></html>
