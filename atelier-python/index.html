@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TEJ2O | Atelier Python</title>
+<link rel="stylesheet" href="../algo/lecon.css">
+<style>
+/* Free Python workshop: one editor and its console, nothing is graded or sent */
+.ide-atelier textarea.code{min-height:360px}
+.ide-atelier .console{min-height:360px}
+.ide-bar .fichier input{font:inherit;color:inherit;background:transparent;border:1px solid transparent;border-radius:6px;padding:2px 6px;width:24ch}
+.ide-bar .fichier input:hover,.ide-bar .fichier input:focus{border-color:#4b7a68;outline:none}
+.astuces{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0 0}
+.astuces div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--muted)}
+.astuces b{color:var(--text)}
+/* Inside the site page (?integre=1): the site menu already shows the title */
+.integre .tej-nav,.integre .top{display:none}.integre .shell{padding-top:6px}
+</style>
+<script>if (/[?&]integre=1/.test(location.search)) document.documentElement.classList.add('integre');</script>
+</head>
+<body>
+<nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html">← Accueil TEJ2O</a><span>Atelier Python</span></nav>
+<main class="shell">
+<header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Atelier Python</span></div><div class="small">Écris et essaie tes programmes</div></div><span class="pill">Libre</span></header>
+
+<div class="ide ide-atelier">
+  <div class="ide-bar">
+    <span class="fichier"><input id="nom" value="mon_programme.py" aria-label="Nom du fichier" spellcheck="false"></span>
+    <button type="button" id="executer">▶ Exécuter</button>
+    <button type="button" class="sec" id="arreter" disabled>⏹ Arrêter</button>
+    <button type="button" class="sec" id="effacerConsole">🧹 Vider la console</button>
+    <button type="button" class="sec" id="ouvrir">📂 Ouvrir</button>
+    <button type="button" class="sec" id="enregistrer">💾 Enregistrer</button>
+    <button type="button" class="sec" id="nouveau">🗒️ Nouveau</button>
+    <input type="file" id="fichier" accept=".py,.txt" hidden>
+  </div>
+  <div class="ide-corps">
+    <div class="ed"><div class="gutter" id="gut" aria-hidden="true"></div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Ton programme Python"></textarea></div>
+    <div class="sortie-col"><div class="sortie-titre">Console</div><pre class="console" id="con" aria-live="polite"><span class="vide">Clique sur ▶ Exécuter : ton programme s’exécute ici.</span></pre></div>
+  </div>
+  <div class="ide-erreurs" id="err" hidden></div>
+</div>
+
+<div class="astuces">
+  <div><b>▶ Exécuter</b> lance ton programme. Quand il pose une question avec <code>input()</code>, tape ta réponse dans la console puis appuie sur Entrée.</div>
+  <div><b>Tab</b> ajoute 4 espaces, <b>Maj + Tab</b> les enlève. Après une ligne qui finit par <code>:</code>, la touche Entrée décale la ligne suivante.</div>
+  <div><b>💾 Enregistrer</b> télécharge ton programme (.py) ; <b>📂 Ouvrir</b> le reprend plus tard. Ton dernier programme reste aussi gardé sur cet ordinateur.</div>
+</div>
+<div class="footer">TEJ2O · Atelier Python</div>
+</main>
+<script src="../algo/python.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const ta = $('code'), gut = $('gut'), con = $('con'), err = $('err');
+  const CLE = 'tej2o-atelier-code', CLE_NOM = 'tej2o-atelier-nom';
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const garder = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const EXEMPLE = 'nom = input("Quel est ton nom ? ")\nprint("Bonjour", nom, "!")\n';
+
+  ta.value = lire(CLE) ?? EXEMPLE;
+  $('nom').value = lire(CLE_NOM) || 'mon_programme.py';
+
+  const ajuster = () => { const n = ta.value.split('\n').length; ta.rows = Math.max(n + 1, 16); gut.textContent = Array.from({ length: n }, (_, k) => k + 1).join('\n'); };
+  const changer = () => { garder(CLE, ta.value); ajuster(); };
+  ta.addEventListener('input', changer);
+  $('nom').addEventListener('input', () => garder(CLE_NOM, $('nom').value));
+  ajuster();
+
+  // Tab, Shift+Tab and Enter keep Python indentation.
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { ta.blur(); return; }
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
+      if (e.shiftKey) { const debut = v.lastIndexOf('\n', a - 1) + 1, n = (v.slice(debut).match(/^ {1,4}/) || [''])[0].length; ta.value = v.slice(0, debut) + v.slice(debut + n); ta.selectionStart = ta.selectionEnd = Math.max(debut, a - n); }
+      else { ta.value = v.slice(0, a) + '    ' + v.slice(b); ta.selectionStart = ta.selectionEnd = a + 4; }
+      changer(); return;
+    }
+    if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      const a = ta.selectionStart, v = ta.value, debut = v.lastIndexOf('\n', a - 1) + 1, ligne = v.slice(debut, a);
+      let ind = (ligne.match(/^ */) || [''])[0];
+      if (/:\s*$/.test(ligne)) ind += '    ';
+      ta.value = v.slice(0, a) + '\n' + ind + v.slice(ta.selectionEnd); ta.selectionStart = ta.selectionEnd = a + 1 + ind.length;
+      changer();
+    }
+  });
+
+  const erreur = msg => { err.textContent = msg || ''; err.hidden = !msg; };
+  const enCours = on => { $('executer').disabled = on; $('arreter').disabled = !on; };
+
+  $('executer').onclick = async () => {
+    erreur(''); enCours(true);
+    con.innerHTML = '<span class="info">⏳ Démarrage de Python… (quelques secondes la première fois)</span>';
+    try {
+      const r = await PYTHON.interactif(ta.value, con, () => { $('arreter').disabled = false; });
+      if (r.annule) return;
+      const ex = r.stopped ? null : PYTHON.explain(r.error);
+      const msg = r.stopped ? '⏱ Ton programme a été arrêté : il tournait trop longtemps (une boucle sans fin ?).' : ex ? '⚠ ' + ex.text : '';
+      con.innerHTML = r.out ? esc(r.out) : (msg ? '' : '<span class="vide">(Ton programme n’a rien affiché.)</span>');
+      erreur(msg);
+    } catch (e) { con.innerHTML = ''; erreur(PYTHON.messageDemarrage(e)); }
+    finally { enCours(false); }
+  };
+  $('arreter').onclick = () => {
+    PYTHON.annuler(con); enCours(false);
+    con.innerHTML += '\n<span class="vide">(Programme arrêté.)</span>';
+  };
+  $('effacerConsole').onclick = () => { PYTHON.annuler(con); enCours(false); erreur(''); con.innerHTML = '<span class="vide">Clique sur ▶ Exécuter : ton programme s’exécute ici.</span>'; };
+
+  const nomFichier = () => { let n = ($('nom').value || 'mon_programme').trim().replace(/[\\/:*?"<>|]/g, '_'); if (!/\.py$/i.test(n)) n += '.py'; return n; };
+  $('enregistrer').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ta.value], { type: 'text/x-python' }));
+    a.download = nomFichier(); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  $('ouvrir').onclick = () => $('fichier').click();
+  $('fichier').onchange = async () => {
+    const f = $('fichier').files[0]; if (!f) return;
+    ta.value = (await f.text()).replace(/\r\n/g, '\n').replace(/\t/g, '    ');
+    $('nom').value = f.name; garder(CLE_NOM, f.name); changer(); $('fichier').value = '';
+  };
+  $('nouveau').onclick = () => {
+    if (ta.value.trim() && !confirm('Effacer ce programme pour en commencer un nouveau ? (Pense à 💾 Enregistrer avant.)')) return;
+    ta.value = ''; $('nom').value = 'mon_programme.py'; garder(CLE_NOM, $('nom').value); changer(); ta.focus();
+  };
+
+  PYTHON.prepare().catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Unité 5 · Formative de reprise</title>
+<link rel="stylesheet" href="../algo/lecon.css"><style>
+.part{margin:22px 0}.part>h2{display:flex;align-items:center;gap:10px}.part>h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--gold);color:#0b2620;font-size:17px}
+.consigne{color:var(--muted);font-style:italic;margin:-4px 0 12px}
+table.f{width:100%;border-collapse:collapse;margin:8px 0}table.f th,table.f td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:middle}table.f th{background:#1d4a3b;color:var(--gold);font-size:14px}
+table.f input[type=text],table.f select{width:100%;background:#0b1f1a;color:#eef7f2;border:1px solid #3d6a5a;border-radius:7px;padding:6px 8px;font:inherit}
+.ok-mark{border-color:#85c99b!important;box-shadow:0 0 0 2px #85c99b88;background-color:#1f4a32!important}.ko-mark{border-color:#e8ac88!important;box-shadow:0 0 0 2px #e8ac8888;background-color:#4a2a20!important}.radio.ok-mark,.radio.ko-mark{border:1px solid;border-radius:8px;padding:3px}
+.q{margin:16px 0}.q>p{font-weight:700;margin:0 0 6px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.trou{display:inline-block;width:auto;min-width:90px;background:#06140f;color:#ffe3a3;border:1px dashed #e9c77c;border-radius:6px;padding:1px 6px;font:inherit}
+.algo .trou{font:14px ui-monospace,Consolas,monospace}
+textarea.rep{width:100%;min-height:70px;background:#0b1f1a;color:#eef7f2;border:1px solid #3d6a5a;border-radius:9px;padding:8px 10px;font:15px/1.5 system-ui}
+.check-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}.res{font-weight:700}.res.bon{color:#9fe5b7}.res.pas{color:#ffc6a5}
+.radio{display:flex;gap:12px;justify-content:center}.radio label{display:flex;gap:4px;align-items:center;cursor:pointer}
+.intro-box{border:1px solid #d9a93b;background:#2a3a1f;border-radius:14px;padding:14px 16px}
+.barre{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.barre a,.barre button{display:inline-block;text-decoration:none;padding:10px 15px;border-radius:10px;font-weight:750}
+.barre a{border:1px solid var(--gold);color:var(--gold)}.prof,.barre .prof{display:none}.is-prof .prof,.is-prof .barre .prof{display:inline-block}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.tej-nav,.barre,.check-row,.footer{display:none!important}.card{background:#fff;border:1px solid #999;break-inside:avoid}h1,h2,.part>h2{color:#000}.algo{background:#f3f3f3;color:#000;border-color:#999}.algo .kw,.algo .str,.algo .num{color:#000}
+ table.f th{background:#eee;color:#000}table.f input,table.f select,textarea.rep,.trou{background:#fff;color:#000;border:1px solid #999}.consigne,.small{color:#333}.intro-box{background:#fff}.shell{max-width:none}}
+</style></head><body data-activity="formative5r"><nav class="tej-nav" aria-label="Navigation principale"><a href="../site.html#unite-5">← Accueil TEJ2O</a><span>Unité 5 · Algorithmes et Python</span></nav>
+<main class="shell"><header class="top"><div><div class="brand">TEJ2O <span style="color:#fff;font-weight:400">| Algorithmes et Python</span></div><div class="small">Unité 5 · Formative de reprise</div></div><span class="pill">Reprise</span></header>
+<div class="intro"><div><h1>Formative de reprise — Les algorithmes</h1><div class="small">Huit parties. Tes réponses sont gardées dans ce navigateur pendant que tu travailles.</div></div></div>
+<div class="intro-box"><b>Pour toi.</b> Cette évaluation n’est pas notée. Elle sert à voir ce que tu maîtrises déjà et ce qu’il faut revoir avant l’évaluation sommative. Le bouton <b>Vérifier</b> te dit ce qui est juste ou à revoir, sans donner la réponse : cherche encore ! Les parties 4 et 6 seront corrigées en classe.</div>
+<div class="barre"><button type="button" id="btnImprimer">🖨️ Imprimer mes réponses</button><button type="button" id="btnGarder" title="Télécharger tes réponses et la correction dans un seul document, gardé aussi dans ton compte">⬇️ Télécharger et garder dans mon compte</button><button type="button" class="prof" id="btnProf">👩‍🏫 Afficher les réponses (enseignante)</button></div>
+<div id="contenu"></div>
+<div class="footer">TEJ2O · Unité 5 · Formative de reprise</div></main>
+<script>
+const F = {"cle": "tej2o-formative5r", "mots": [["Lire", "C"], ["Afficher", "E"], ["Sinon Si", "G"], ["mod", "A"], ["<=", "B"], ["FinPour", "H"], ["somme (accumulateur)", "F"], ["boucle infinie", "D"]], "defs": ["donne le reste d’une division entière", "veut dire « plus petit ou égal à »", "demande une valeur à l’utilisateur et la range dans une variable", "boucle qui ne s’arrête jamais, car sa condition reste toujours vraie", "montre un message ou une valeur à l’écran", "variable qui additionne des valeurs au fil de la boucle", "teste une autre condition quand la précédente est fausse", "marque la fin du bloc répété par une boucle Pour"], "vf": [["Dans « Pour i de 1 à 5 », la boucle fait 5 tours.", true], ["17 mod 5 vaut 3.", false], ["Avec ET, il suffit qu’une des deux conditions soit vraie.", false], ["On utilise une boucle TantQue quand on ne sait pas d’avance combien de tours il faudra.", true], ["« x ← x + 1 » augmente la valeur de x de 1.", true], ["Une variable garde toujours la première valeur qu’on lui a donnée.", false]], "traces": [{"t": "Un produit avec une boucle Pour.", "code": "p ← 1\nPour i de 1 à 4\n    p ← p * i\nFinPour\nAfficher(p)", "cols": ["Tour", "valeur de i", "p après le tour"], "rows": [["1", "1", "1"], ["2", "2", "2"], ["3", "3", "6"], ["4", "4", "24"]], "sortie": "24"}, {"t": "Une boucle TantQue qui enlève 3.", "code": "N ← 14\nTantQue N > 0\n    N ← N - 3\nFinTantQue\nAfficher(N)", "cols": ["Tour", "N après le tour"], "rows": [["1", "11"], ["2", "8"], ["3", "5"], ["4", "2"], ["5", "-1"]], "sortie": "-1"}, {"t": "Une condition avec ET. Pour chaque âge lu, écris ce qui s’affiche.", "code": "Lire age\nSi age >= 13 ET age <= 19\n    Afficher(\"Adolescent\")\nSinon Si age < 13\n    Afficher(\"Enfant\")\nSinon\n    Afficher(\"Adulte\")\nFinSi", "cols": ["Âge lu", "Ce qui s’affiche"], "rows": [["8", "Enfant"], ["15", "Adolescent"], ["25", "Adulte"]], "sortie": null}], "erreurs": [{"t": "Cet algorithme doit calculer le prix total de 3 articles à 4 $ chacun.", "code": "total ← 0\nPour i de 1 à 3\n    total ← 4\nFinPour\nAfficher(total)"}, {"t": "Cet algorithme doit afficher « Réussi » si la note est de 50 ou plus, sinon « Échec ».", "code": "Lire note\nSi note > 50\n    Afficher(\"Réussi\")\nSinon\n    Afficher(\"Échec\")\nFinSi"}, {"t": "Cet algorithme doit afficher « Accès permis » seulement si le code est 1234 et que l’âge est de 13 ou plus.", "code": "Lire code, age\nSi code = 1234 OU age >= 13\n    Afficher(\"Accès permis\")\nFinSi"}, {"t": "Cet algorithme doit compter à rebours de 10 à 1.", "code": "N ← 10\nTantQue N >= 1\n    Afficher(N)\n    N ← N + 1\nFinTantQue"}], "trous": [{"t": "Dire si un nombre est un multiple de 5.", "lignes": [["Lire N", null, ""], ["Si N ", ["mod"], " 5 = 0"], ["    Afficher(\"Multiple de 5\")", null, ""], ["", ["Sinon"], ""], ["    Afficher(\"Pas un multiple de 5\")", null, ""], ["", ["FinSi", "Fin Si"], ""]]}, {"t": "Compter combien de notes, parmi N notes lues, sont de 60 ou plus.", "lignes": [["Lire N", null, ""], ["compteur ← ", ["0"], ""], ["Pour i de 1 à ", ["N"], ""], ["    Lire note", null, ""], ["    Si note ", [">=", "≥"], " 60"], ["        compteur ← ", ["compteur + 1", "compteur+1", "1 + compteur", "1+compteur"], ""], ["    FinSi", null, ""], ["", ["FinPour", "Fin Pour"], ""], ["Afficher(", ["compteur"], ")"]]}, {"t": "Donner le prix d’un billet : gratuit pour les moins de 5 ans, sinon 8 $.", "lignes": [["Lire age", null, ""], ["Si age ", ["<"], " 5"], ["    Afficher(", ["\"Gratuit\"", "Gratuit", "« Gratuit »"], ")"], ["Sinon", null, ""], ["    Afficher(\"8 $\")", null, ""], ["FinSi", null, ""]]}], "ecrire": "Écris un algorithme qui lit une température T et affiche « Froid » si T est plus petite que 10, « Doux » si T est de 10 à 24, sinon « Chaud ».", "bilan": ["expliquer le rôle d’une variable et lui donner une valeur avec ←", "choisir entre Si, Sinon Si et Sinon", "utiliser ET et OU correctement", "choisir entre une boucle Pour et une boucle TantQue", "exécuter un algorithme à la main et prévoir ce qu’il affiche", "trouver et corriger une erreur dans un algorithme", "écrire un petit algorithme en pseudocode"], "py": [{"k": "py1", "titre": "La somme des positifs", "enonce": "Écris un programme Python qui demande 6 nombres, puis affiche la somme des nombres positifs seulement. Les nombres négatifs et 0 ne comptent pas.", "indice": "Commence la somme à 0. Dans la boucle, ajoute le nombre seulement s’il est plus grand que 0 : un if dans le for.", "exemple": "3\n-2\n5\n0\n-7\n4", "modele": "somme = 0\nfor i in range(6):\n    n = int(input(\"Nombre ? \"))\n    if n > 0:\n        somme = somme + n\nprint(\"Somme des positifs :\", somme)", "tests": [{"in": ["3", "-2", "5", "0", "-7", "4"], "fin": "12"}, {"in": ["-1", "-2", "-3", "-4", "-5", "-6"], "fin": "0"}, {"in": ["10", "20", "30", "40", "50", "60"], "fin": "210"}]}, {"k": "py2", "titre": "Le prix du cinéma", "enonce": "Écris un programme Python qui demande combien il y a de personnes, puis l’âge de chacune. Un billet coûte 6 $ pour moins de 12 ans, 9 $ pour 65 ans et plus, sinon 13 $. Le programme affiche le total, puis « Rabais possible » si le total est de 50 $ ou plus, sinon « Pas de rabais ».", "indice": "Le nombre de personnes sert pour range(…). Dans la boucle, ajoute au total le prix qui correspond à l’âge (if / elif / else). Après la boucle, affiche le total puis teste-le.", "exemple": "3\n8\n30\n70", "modele": "n = int(input(\"Combien de personnes ? \"))\ntotal = 0\nfor i in range(n):\n    age = int(input(\"Âge ? \"))\n    if age < 12:\n        total = total + 6\n    elif age >= 65:\n        total = total + 9\n    else:\n        total = total + 13\nprint(\"Total :\", total, \"$\")\nif total >= 50:\n    print(\"Rabais possible\")\nelse:\n    print(\"Pas de rabais\")", "tests": [{"in": ["3", "8", "30", "70"], "contient": "28", "fin": "Pas de rabais"}, {"in": ["5", "20", "30", "5", "70", "40"], "contient": "54", "fin": "Rabais possible"}, {"in": ["2", "11", "12"], "contient": "19", "fin": "Pas de rabais"}]}], "corr": {"vf": {"1": "17 mod 5 vaut 2, car 17 = 3 × 5 + 2.", "2": "Avec ET, les deux conditions doivent être vraies.", "5": "Une variable peut changer de valeur : elle garde la dernière valeur reçue."}, "erreurs": [["total est remplacé par 4 à chaque tour au lieu d’augmenter : il faut ajouter 4 au total.", "total ← total + 4"], ["Avec > 50, une note de 50 donne « Échec » : il faut plus grand ou égal.", "Si note >= 50"], ["Avec OU, une seule des deux conditions suffit : il faut ET.", "Si code = 1234 ET age >= 13"], ["N augmente au lieu de diminuer, donc la boucle ne s’arrête jamais : il faut enlever 1.", "N ← N - 1"]], "ecrire": "Lire T\nSi T < 10\n    Afficher(\"Froid\")\nSinon Si T <= 24\n    Afficher(\"Doux\")\nSinon\n    Afficher(\"Chaud\")\nFinSi"}};
+</script>
+<script src="../algo/python.js"></script><script src="../algo/outils-pseudo.js"></script><script src="formative.js"></script><script src="../mes-documents.js"></script><script src="../glossaire-eval.js"></script><script type="module" src="../sommative-5/verrou.js?exam=formative5r&cle=tej2o-formative5r"></script><script type="module" src="../algo/brouillon.js?activite=formative5r&cle=tej2o-formative5r"></script>
+<script>window.tej2oAccessReady=import('../access.js');</script><script type="module">try{await window.tej2oAccessReady;if(window.TEJ2O?.teacher)document.body.classList.add('is-prof')}catch(err){console.error("Accès TEJ2O",err)}</script>
+<script type="module">
+// Teacher only (?copie=<student>&classe=<class>, opened from the follow-up page): the student's formative as sent,
+// with the automatic correction, the answer key and the student's self-assessment. Nothing is saved.
+const q = new URLSearchParams(location.search), eleve = q.get('copie'), classe = q.get('classe');
+if (eleve && classe) {
+  try {
+    await window.tej2oAccessReady;
+    const T = window.TEJ2O;
+    if (T?.teacher) {
+      const {data: c, error} = await T.db.from('tej2o_exams').select('*').eq('class_id', classe).eq('exam_id', document.body.dataset.activity).eq('student_id', eleve).maybeSingle();
+      const page = (c && c.answers && c.answers.page) || {};
+      const esc = s => String(s).replace(/[&<>"]/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[x]));
+      // Show only the student's answers: empty every field first, then fill it from the copy.
+      document.querySelectorAll('#contenu [data-k]').forEach(el => {
+        const k = el.dataset.k;
+        if (el.type === 'radio') el.checked = page[k] === el.value; else el.value = page[k] !== undefined ? page[k] : '';
+        el.classList.remove('ok-mark', 'ko-mark');
+      });
+      window.FORMATIVE_SAUVER_AUTOEVAL = null;
+      if (window.FORMATIVE_CORRIGE) window.FORMATIVE_CORRIGE();
+      if (window.FORMATIVE_AUTOEVAL_INIT) window.FORMATIVE_AUTOEVAL_INIT((c && c.self_eval) || {});
+      document.querySelectorAll('.autoeval button').forEach(x => { x.disabled = true; x.onclick = null; });
+      document.querySelectorAll('.autoeval > span.small').forEach(x => { x.textContent = 'Autoévaluation de l’élève :'; });
+      document.querySelector('.corr-banniere')?.remove();
+      const quand = d => d ? new Date(d).toLocaleString('fr-CA', {dateStyle: 'medium', timeStyle: 'short'}) : '';
+      const etat = !c ? '✗ Pas commencée' : c.status === 'soumise' ? '✓ Terminée · envoyée le ' + quand(c.submitted_at) : '✗ Pas terminée · pas envoyée' + (c.status === 'bloquee' ? ' (bloquée en ce moment)' : ' (en cours)');
+      document.getElementById('contenu').insertAdjacentHTML('afterbegin', `<div class="card" style="border-color:#e9c77c"><h2 style="color:#e9c77c;margin:0">👁 Copie de ${esc(q.get('nom') || 'l’élève')}</h2>
+        <p style="margin:6px 0 0"><b>${etat}</b>${c ? ` · sorties : ${c.exits || 0} · déblocages : ${c.unlocks || 0}` : ''}</p>
+        <p class="small" style="margin:6px 0 0">Ce sont les réponses de l’élève. Parties 1, 2, 3 et 5 : cases vertes justes, rouges fausses, avec la bonne réponse à côté. Parties 4, 6 et 7 : le corrigé et le choix de l’élève dans son autoévaluation (encadré en or). Tu peux lancer ses programmes Python avec ▶ Exécuter. Rien n’est modifié.</p></div>`);
+      document.querySelectorAll('.barre, .intro-box').forEach(x => x.remove());
+      document.title = 'Copie — ' + (q.get('nom') || 'formative');
+      if (error) console.error(error);
+    }
+  } catch (err) { console.error('Copie', err); }
+}
+</script>
+<script>
+// Formative document: the answers and the feedback shown on the page, then the printable version of the formative.
+document.getElementById('btnGarder').onclick = function () {
+  MesDocuments.telechargerEtGarder(this, {nom: 'TEJ2O_Formative_reprise_unite5.pdf', cours: 'TEJ2O', unite: 'Unite-5', fichier: 'Formative-reprise-et-correction.pdf',
+    fabriquer: async () => {
+      const zone = document.getElementById('contenu');
+      const doc = await MesDocuments.construire({etiquette: 'TEJ2O · Algorithmes et Python', sousTitre: 'Formative de reprise · Unité 5', titre: 'Mes réponses et la correction', parties: [{label: '', b: MesDocuments.blocs(zone)}]});
+      // The printable version of the formative is added only for the teacher (students never get it).
+      return doc.output('blob');
+    }});
+};
+</script>
+</body></html>
