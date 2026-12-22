@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TEJ2O | Grille d’évaluation</title>
+<link rel="stylesheet" href="algo/lecon.css">
+<style>body{padding:14px}h1{color:#e8c77c;margin:0 0 6px;font-size:22px}.tbl{overflow-x:auto}</style></head>
+<body><h1>📋 Grille d’évaluation</h1><p class="small">Les critères de l’évaluation sommative de l’unité 5 et ce que veut dire chaque niveau.</p><div class="tbl" id="grille"></div>
+<script type="module">
+// Empty achievement chart (no marks): opened from the left menu during the summative.
+import {tableauRubrique, CSS_RUBRIQUE} from './grille-evaluation.js';
+document.head.insertAdjacentHTML('beforeend', '<style>' + CSS_RUBRIQUE + '</style>');
+document.getElementById('grille').innerHTML = tableauRubrique({}, () => '');
+</script></body></html>
